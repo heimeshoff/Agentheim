@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 68
+- **Doing:** 0
+- **Done:** 69
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-yaajt** — Dashboard build emits lazily-loaded code-split chunks (dist/app.js + dist/chunks/), dependency pins become build-stamp inputs (feature) — `doing/infrastructure-yaajt-dashboard-build-code-split-chunks.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-yaajt** — Dashboard build emits lazily-loaded code-split chunks (dist/app.js + dist/chunks/), dependency pins become build-stamp inputs (feature) — `done/infrastructure-yaajt-dashboard-build-code-split-chunks.md`
 - **infrastructure-t6qqg** — The dashboard should be reachable from the host when Claude Code runs inside a container or VM sandbox; opt-in bind host and fixed port via environment variables (feature) — `done/infrastructure-t6qqg-dashboard-bind-overrides-sandboxed-runs.md`
 - **infrastructure-b86b4** — The herdr bridge is never reported live on macOS and Linux because socketPath looks for <home>/.herdr/herdr.sock, while herdr puts its socket under ${XDG_CONFIG_HOME:-<home>/.config}/herdr/; every dashboard launch silently falls back to the clipboard (bug) (bug) — `done/infrastructure-b86b4-herdr-socket-path-xdg-config-dir.md`
 - **infrastructure-getbv** — The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached (bug) — `done/infrastructure-getbv-events-test-tree-changed-flaky-attach-delay.md`
