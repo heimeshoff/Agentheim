@@ -5,6 +5,26 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 14:09 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 41m (batch start 13:28 to session end 14:09)
+**Completed:** 10 (first-try PASS: 9, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 1 (infrastructure-m70rr — RESULT unparseable, missing-field; one-shot re-dispatch produced a valid one)
+**Lost-result escalations:** 0
+**Merge-back conflicts:** 2, both dashboard/tui/render.mjs vs infrastructure-a79w7, both resolved via the ADR-0072 ladder in one shot (infrastructure-fq5hh, infrastructure-zxv5y — zxv5y deferred until fq5hh landed so it resolved once against the final base); salvage patches in .agentheim/salvage/
+**Dispatches:** infrastructure-zvzed: 1, agentic-workflow-vfdhc: 1, infrastructure-rch2v: 3, agentic-workflow-mdzxh: 1, infrastructure-mg284: 1, infrastructure-c6q8x: 1, infrastructure-a79w7: 1, infrastructure-fq5hh: 2 (1 + merge-conflict resolve), infrastructure-zxv5y: 2 (1 + merge-conflict resolve), infrastructure-m70rr: 2 (1 + lost-result)
+**Commits:** 17
+**Vision-conformance:** none — batch aligns with vision (all 10 tasks deliver the builder-requested ADR-0086 terminal board and its shared seams)
+**Batch mix:** 80% product-facing / 20% harness / 0% bookkeeping (10 tasks)
+**Carry-over:** left behind (user WIP, 1 file) — scratch-edit.mjs, empty, untracked, appeared 13:53 at repo root (owner unknown, likely a worker); 12 stranded RESULT sidecars removed; no non-main worktrees
+**Notes:** ADR-0086 accepted by builder at session start; ADR-0087 written (mdzxh); ADR-0086 amended by the infrastructure-mg284 partial spike. Batch-start claim commit for wave 1 missed the rch2v todo/ deletion (scoped-commit retried 3x) — fixed by a follow-up commit.
+
+---
+
 ## 2026-11-10 14:09 -- Task verified and completed: infrastructure-m70rr - A capture prompt line on the terminal board launches a modeling session from typed text
 
 **Type:** Work / Task completion
