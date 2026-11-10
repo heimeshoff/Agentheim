@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 3
 - **Todo:** 6
-- **Doing:** 2
-- **Done:** 49
+- **Doing:** 1
+- **Done:** 50
 <!-- task-counts:end -->
 
 ### Todo
@@ -28,12 +28,12 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-zvzed** — Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server (refactor) — `doing/infrastructure-zvzed-extract-herdr-launch-lib.md`
 - **infrastructure-rch2v** — agentheim-dashboard board shows the kanban columns in the terminal with keyboard navigation and live refresh — the walking skeleton of the terminal board (feature) — `doing/infrastructure-rch2v-tui-board-skeleton.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-zvzed** — Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server (refactor) — `done/infrastructure-zvzed-extract-herdr-launch-lib.md`
 - **infrastructure-cztns** — A Herdr-mediated launch into an existing project workspace should open the new session in a new pane, split right off the focused pane, instead of a new tab; amends ADR-0082 §5 (feature) — `done/infrastructure-cztns-herdr-launch-splits-pane-not-new-tab.md`
 - **infrastructure-nz2e8** — A Herdr-mediated launch opens a new terminal window on Windows even though a Herdr session is already running — the session should land as a tab in the existing Herdr view with no extra OS window; hide the console of every herdr child the dashboard server spawns and harden the workspace-reuse cwd match (bug) — `done/infrastructure-nz2e8-herdr-launch-no-extra-terminal-window.md`
 - **infrastructure-vw66n** — Make the README present the dashboard's three launch modes — VS Code bridge, Herdr bridge, or plain copy-to-clipboard — as equal, switchable-anytime choices via /setup use bridge, instead of burying Herdr inside the VS Code bridge section (chore) — `done/infrastructure-vw66n-readme-three-bridge-choices.md`

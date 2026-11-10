@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:40 -- Task verified and completed: infrastructure-zvzed - Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server
+
+**Type:** Work / Task completion
+**Task:** infrastructure-zvzed - Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server
+**Summary:** extract Herdr launch plumbing into lib/herdr-launch.mjs
+**Duration:** 6m
+**Verification:** PASS (iteration 1)
+**Files changed:** 3
+**Tests added:** 8
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 13:34 -- Batch started: [infrastructure-rch2v, agentic-workflow-vfdhc, infrastructure-zvzed]
 
 **Type:** Work / Batch start

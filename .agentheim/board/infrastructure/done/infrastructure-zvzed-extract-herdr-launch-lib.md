@@ -1,7 +1,7 @@
 ---
 id: infrastructure-zvzed
 title: Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server
-status: doing
+status: done
 type: refactor
 context: infrastructure
 created: 2026-11-10
@@ -34,3 +34,7 @@ HTTP shape and calls the lib. Behaviour is unchanged.
 ## Notes
 Two fixed-port tests in vscode-extension/test/bridge.test.mjs fail with EADDRINUSE on :31425
 while the builder's real bridge is live — not a regression; brief worker and verifier.
+
+## Outcome
+
+Extracted the Herdr launch plumbing from `dashboard/bridge-launch-api.mjs` into the new `lib/herdr-launch.mjs`: `MODEL_ALLOWLIST`/`sanitizeModel`, name derivation, `buildClaudeArgv`, `deriveHerdrAgentName`, `normalizeCwdForComparison`/`cwdsMatch`, `resolveSplitTarget`, default exec / agent-list, and two new entry points `openHerdrPane` (awaited snapshot + pane split / workspace create, throws `HerdrLaunchError{stage}`) and `startHerdrAgent` (unawaited agent start). The route keeps the token gate, body parsing and 4xx/5xx/202 mapping, calls the lib, and re-exports the moved helpers so the existing tests pass unchanged. New `lib/test/herdr-launch.test.mjs` (8 tests, injected exec/spawn) covers argv order, agent-name grammar, cwd matching, split vs workspace-create, failure stages, `windowsHide: true` on every child, and a source check that the route builds no herdr argv. Suites: lib 878/878, dashboard 1105/1105.
