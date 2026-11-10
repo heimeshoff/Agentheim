@@ -50,7 +50,7 @@ export function decodeKeys(chunk) {
  * Run the board until quit. Resolves on q / Ctrl-C; rejects with the error after
  * restoring the terminal when a handler throws or an uncaught error fires.
  */
-export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.env, proc = process, platform = process.platform, spawn }) {
+export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.env, proc = process, platform = process.platform, spawn, launcher }) {
   return new Promise((resolve, reject) => {
     const color = colorEnabled(env);
     let state = initialState({
@@ -96,6 +96,8 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
     // No-bridge launch interpreter (ADR-0086): copy the command; launching into
     // Herdr is a later slice. The board never moves a task file (ADR-0017).
     function interpretLaunch(eff) {
+      // Herdr selected: launch beside the board (lib/herdr-launch.mjs); later outcomes arrive as status.
+      if (launcher) return launcher.launch(eff.command, reportStatus);
       const r = copyToClipboard(eff.command, {
         platform,
         spawn,
@@ -103,6 +105,11 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
       });
       if (r.via === 'status') return `copy failed - run: ${eff.command}`;
       return `copied (${r.via}): ${eff.command}`;
+    }
+    function reportStatus(message) {
+      if (finished) return;
+      state = reduce(state, { type: 'status', message }).state;
+      paintScreen();
     }
     // Reader view: read the task file through the shared root-confined resolver
     // (same guard as /api/doc); read-only, never writes (ADR-0017).

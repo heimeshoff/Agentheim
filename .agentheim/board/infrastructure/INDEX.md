@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 62
+- **Doing:** 0
+- **Done:** 63
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `doing/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `done/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 - **infrastructure-d060v** — The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized (feature) — `done/infrastructure-d060v-tui-mouse-and-resize.md`
 - **infrastructure-sbk04** — The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b (feature) — `done/infrastructure-sbk04-tui-tabbed-one-column-layout.md`
 - **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `done/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`

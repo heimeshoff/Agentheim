@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 18:20 -- Task verified and completed: infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
+
+**Type:** Work / Task completion
+**Task:** infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
+**Summary:** terminal board launches sessions into Herdr beside its own pane, stacking later launches on a session anchor
+**Duration:** 14m
+**Verification:** PASS (iteration 2)
+**Files changed:** 5
+**Tests added:** 9
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 18:19 -- Task verified and completed: infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
 
 **Type:** Work / Task completion

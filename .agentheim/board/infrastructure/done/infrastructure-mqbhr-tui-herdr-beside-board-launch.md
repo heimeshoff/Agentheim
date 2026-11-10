@@ -1,7 +1,7 @@
 ---
 id: infrastructure-mqbhr
 title: The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
-status: doing
+status: done
 type: feature
 context: infrastructure
 created: 2026-11-10
@@ -64,3 +64,18 @@ A Herdr effect interpreter on `lib/herdr-launch.mjs`, used by `dashboard/tui/she
   covers a restart).
 - infrastructure-d060v (todo) also edits `dashboard/tui/shell.mjs`. Avoid co-batching the two if a merge
   conflict there would be costly. They are additive, so this is a heads-up, not a dependency.
+
+## Verifier note (iteration 1)
+**REASONS:**
+- Check 5 (BC README sync): `readmeDelta` is empty. The infrastructure README's "Launch effect / clipboard interpreter (terminal board)" bullet (README.md ~line 177) ends "launching into Herdr is a later slice" and says the shell copies the command "Without a bridge"; after this diff `interpretLaunch` delegates to `launcher.launch(...)` whenever Herdr is the selected bridge and its binary resolves (`selectLauncher` in dashboard/tui/index.mjs). Stale on integration.
+- Check 5, continued: the "Herdr launch library (`lib/herdr-launch.mjs` ...)" bullet (~line 173) does not mention `createBoardHerdrLauncher` / `defaultExecAsync` or the new rules: board pane split right only on first launch and never while an anchor is alive; later launches stack down on an in-memory session anchor that advances; closed anchor (`pane get`) re-derived from `pane neighbor --direction right`'s `.result.neighbor.neighbor_pane_id`; `--cwd` + `--no-focus` on every split; async `agent start` with captured result, `agent_not_ready` reported as "launched, blocked"; `pane list` never read.
+- Check 4 (ubiquitous language): "session anchor" is not in the README's language; add it.
+- Checks 1, 2 (lib 892/892, dashboard 1201/1201), 3, 6b pass. Not a blocker: ASCII " - " vs em dash in the blocked status matches existing shell style; may keep.
+
+**SUGGESTED_FIX:** Return a non-empty README_DELTA: replace the "Launch effect / clipboard interpreter" bullet (no "later slice"; clipboard only when Herdr isn't selected or its binary doesn't resolve); add/extend a bullet for `createBoardHerdrLauncher` covering the beside-the-board topology, session anchor + neighbour fallback, `--cwd`/`--no-focus`, async agent start + `agent_not_ready` rule, never-read-`pane list`; add "session anchor" to ubiquitous language. No code change needed.
+
+**ITERATION_HINT:** likely-fixable
+
+## Outcome
+
+Terminal board launch now targets Herdr when it is the selected bridge and its binary resolves. `createBoardHerdrLauncher` in lib/herdr-launch.mjs splits the board pane right on first launch, then splits an in-memory session anchor down (anchor advances to the newest pane; fallback via pane get / pane neighbor; pane list never read), with --cwd and --no-focus on every split. agent start runs async via `defaultExecAsync`; agent_not_ready is shown as launched, blocked. Otherwise the clipboard path runs. Wired through dashboard/tui/index.mjs and shell.mjs. Tests: lib/test/herdr-board-launcher.test.mjs, dashboard/test/tui-herdr-launch.test.mjs.
