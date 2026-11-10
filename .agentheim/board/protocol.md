@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:07 -- Modeling / Captured: infrastructure-zrcd1 - Bundle only the flowchart diagram type of mermaid, so a mermaid upgrade commits far less than ~3.3 MB of dist chunks
+
+**Type:** Modeling / Capture
+**BC:** infrastructure
+**Filed to:** backlog
+**Summary:** Follow-up to PR #6: restrict the bundled mermaid to the flowchart diagram type so each mermaid upgrade commits far less than ~3.3 MB of dist chunks; blocked until PR #6 merges.
+
+---
+
 ## 2026-11-01 15:32 -- Release shipped: v0.9.7
 
 **Type:** Release
