@@ -1,17 +1,11 @@
- Demo - board                                                                   
- BACKLOG 3           TODO 1              DOING 1             DONE 2             
- alpha               alpha               beta                alpha              
-[ ]  Alpha backlog  [ ]  Alpha todo     [ ]  Beta doing     [ ]  Alpha done new 
-     two with a                                                                 
-     very long                                              [ ]  Alpha done old 
-     title that                                                                 
-     must be                                                                    
-     truncated                                                                  
-                                                                                
-[ ]  Alpha backlog                                                              
-     one                                                                        
- beta                                                                           
-[ ]  Beta backlog                                                               
+ agentheim · Demo                                                   BC: all (b) 
+Backlog 3 │ Todo 1 │ Doing 1 │ Done 2                                           
+────────────────────────────────────────────────────────────────────────────────
+alpha                                                                           
+[ ]  a-2  feature  Alpha backlog two with a very long title that must be trunc… 
+[ ]  a-1  feature  Alpha backlog one                                            
+beta                                                                            
+[ ]  b-1  feature  Beta backlog                                                 
                                                                                 
                                                                                 
                                                                                 
@@ -21,4 +15,10 @@
                                                                                 
                                                                                 
                                                                                 
- h for help                                                                     
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+────────────────────────────────────────────────────────────────────────────────
+                                                      [Refine] [Promote] ? help 

@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 18:02 -- Task verified and completed: infrastructure-sbk04 - The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b
+
+**Type:** Work / Task completion
+**Task:** infrastructure-sbk04 - The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b
+**Summary:** terminal board shows columns as tabs over one full-width column of one-row cards grouped by BC, with a BC filter on b
+**Duration:** 7m10s
+**Verification:** PASS (iteration 1)
+**Files changed:** 15
+**Tests added:** 20
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 17:53 -- Batch started: [infrastructure-sbk04]
 
 **Type:** Work / Batch start

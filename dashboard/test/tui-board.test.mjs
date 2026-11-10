@@ -119,8 +119,9 @@ test('a long column scrolls to keep the highlight visible', () => {
   for (let i = 0; i < 30; i++) s = press(s, 'down');
   assert.ok(s.scroll.done > 0);
   const out = render(s, { cols: 80, rows: 12, color: false }).map(stripSgr).join('\n');
-  assert.ok(out.includes('[ ]  ' + selectedTicket(s).title));
-  assert.ok(!out.includes('>  ' + selectedTicket(s).title), 'no cursor chevron');
+  assert.ok(out.includes(selectedTicket(s).title));
+  assert.ok(out.includes('[ ]  ' + selectedTicket(s).id));
+  assert.ok(!out.includes('>  ' + selectedTicket(s).id), 'no cursor chevron');
   for (let i = 0; i < 60; i++) s = press(s, 'up');
   assert.equal(s.scroll.done, 0);
 });
@@ -207,6 +208,7 @@ test('an injected watcher event rebuilds the tree and re-renders', async () => {
     env: {},
   });
   assert.equal(builds, 1);
+  t.stdin.emit('data', ESC + '[C'); // the todo tab
   assert.ok(!t.stdout.buf.includes('Brand new task'));
   tree = fixtureTree();
   tree.contexts[0].lifecycle.todo.push(task('a-9', 'Brand new task', 'todo', 'alpha', 500));
@@ -246,6 +248,7 @@ test('the verb opens no HTTP listener and writes nothing under .agentheim/', asy
     const { buildTree } = await import('../tree.mjs');
     const t = fakeTty();
     const p = runBoard({ root, ...t, buildTree, watch: noWatch, env: {} });
+    t.stdin.emit('data', ESC + '[C'); // the todo tab holds the task
     assert.ok(t.stdout.buf.includes('Real task'));
     t.stdin.emit('data', 'q');
     await p;

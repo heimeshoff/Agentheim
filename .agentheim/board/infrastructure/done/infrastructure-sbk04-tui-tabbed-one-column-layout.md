@@ -1,7 +1,7 @@
 ---
 id: infrastructure-sbk04
 title: The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b
-status: doing
+status: done
 type: feature
 context: infrastructure
 created: 2026-11-10
@@ -102,3 +102,11 @@ correctly from text alone.
 - Files: `dashboard/tui/layout.mjs`, `render.mjs`, `reducer.mjs` (tab and filter state,
   `bodyHeight` now subtracts title, tab bar, rule, dependency line and footer), `help.mjs`,
   `shell.mjs` (`b`, `?` key decoding), `dependencies.mjs` (the count helper).
+
+## Outcome
+
+The terminal board's four side-by-side columns are replaced by the builder's mock-up layout. `dashboard/tui/layout.mjs` drops `columnWidths`/`wrapText`/gap lines and gains Unicode-aware cell math (`cellWidth`, `truncateCells`, `fitCells`), one-row card text (`cardText`, `columnMetrics` with shared id/type columns and a right-hand `⛓ N` zone) and `layoutColumn(tickets)` (BC headers + one line per card). `render.mjs` draws the title line with `BC: all (b)`, the tab bar (active tab reverse video, counts reflect the filter, `+n` hidden-related on the active tab), the rule, the single column, the `▲ needs: ✓ … ? … (missing)` rule and the right-aligned action bar (`[Refine] [Promote] [Work] ? help`, from `eligibleFor`; dismiss stays key-only). It exports `tabRanges` and `actionBarRanges` as pure hit-test helpers for infrastructure-d060v (no mouse handling added). `reducer.mjs` gains `bc` filter state, the `filter` key (all -> each BC alphabetically -> all, highlight re-anchored by id per tab, selection untouched, a vanished BC drops the filter on refresh), `visibleTickets`, and `bodyHeight` = rows - 5. `shell.mjs` decodes `b` and `?`; `help.mjs` documents `b`, `?`, tab switching, `⛓ n` and the needs rule. `dependencies.mjs` gains `needsText`.
+
+Decisions worth knowing: the glyph `⛓` (U+26D3) is kept because it is a single-cell BMP character with East Asian Width Neutral and no VS16 is emitted; it is exported as `CHAIN` from layout.mjs, so substituting a narrower glyph is a one-line change if a terminal disagrees. The action bar lists only Refine/Promote/Work (the mock-up trio); Dismiss remains available via `x`. A missing dependency reads `? <id> (missing)`.
+
+Tests: new `dashboard/test/tui-tabbed-layout.test.mjs` (19 tests: tab bar and reverse video, per-tab row/scroll memory, one-row aligned cards, ellipsis, `⛓ N`, needs rule, action bar, filter cycle/selection, `b`/`?` decoding and help, exact cell widths at 80x24, 140x30 and 40x12 with and without colour, wide CJK titles, NO_COLOR, live refresh and resize). Existing tests that pinned the four-column / wrapped / gapped layout (`tui-board`, `tui-dependency-cues`, `tui-help-layout`, `tui-reader`, `tui-select-launch`, and the three snapshots) were updated to the new layout rather than deleted. Full `node --test test/*.test.mjs` run: 1195 pass, 0 fail. The criterion "matches the builder's mock-up in a real terminal / Herdr pane" is [human-eye] and remains for the builder.

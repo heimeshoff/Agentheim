@@ -213,7 +213,7 @@ test('shell: Enter reads the real file, q goes back to the board; an escaping pa
     assert.match(tty.stdout.buf, /- point one/);
     tty.stdout.buf = '';
     tty.stdin.emit('data', 'q');
-    assert.match(tty.stdout.buf, /BACKLOG/, 'back on the board');
+    assert.match(tty.stdout.buf, /Backlog 1/, 'back on the board');
     tty.stdin.emit('data', '\x1b[C');
     tty.stdout.buf = '';
     tty.stdin.emit('data', '\r');

@@ -32,9 +32,9 @@ const find = (ls, t) => ls.find((l) => l.includes(t));
 test('snapshot: blocked, blocking and independent cards differ by glyph; marks sit at the card start', () => {
   const s = reduce(initialState({ tree: base(), cols: 120, rows: 24 }), key('right')).state; // highlight 'Blocked card'
   const o = lines(s);
-  assert.match(find(o, 'Blocked card'), /!\s*Blocked card/, 'blocked marker');
-  assert.match(find(o, 'Blocking card'), /<\s*Blocking card/, 'blocker marker');
-  assert.doesNotMatch(find(o, 'Free card'), /[!<>]\s*Free card/, 'independent unmarked');
+  assert.match(find(o, 'Blocked card'), /^\[ \]!/, 'blocked marker');
+  assert.match(find(o, 'Blocking card'), /^\[ \]</, 'blocker marker');
+  assert.match(find(o, 'Free card'), /^\[ \]  /, 'independent unmarked');
   assert.ok(!o.some((l) => l.includes('held by highlight')), 'the old legend line is gone');
   const file = path.join(here, 'fixtures', 'tui-snapshots', 'dependency-cues-120x24.txt');
   const out = o.join('\n') + '\n';
@@ -47,8 +47,8 @@ test('highlighting the blocker marks its dependent', () => {
   s = reduce(s, key('right')).state; // todo column
   s = reduce(s, key('down')).state; // Blocking card
   const o = lines(s);
-  assert.match(find(o, 'Blocked card'), />\s*Blocked card/);
-  assert.ok(!o.some((l) => l.includes(')')), 'the old ) mark is gone');
+  assert.match(find(o, 'Blocked card'), /^\[ \]>/);
+  assert.ok(!o.some((l) => l.startsWith('[ ])')), 'the old ) mark is gone');
 });
 
 test('colour off: no colour SGR yet cues stay as glyphs; colour on still carries them', () => {
@@ -56,7 +56,7 @@ test('colour off: no colour SGR yet cues stay as glyphs; colour on still carries
   s = reduce(s, key('right')).state;
   const raw = render(s, { cols: 120, rows: 24, color: false }).join('');
   assert.doesNotMatch(raw, new RegExp(ESC + '\\[(?:[0-9;]*;)?(?:3[0-7]|9[0-7]|4[0-7]|10[0-7]|38|48)(?:;[0-9;]*)?m'));
-  assert.match(find(lines(s, false), 'Blocking card'), /<\s*Blocking card/);
+  assert.match(find(lines(s, false), 'Blocking card'), /^\[ \]</);
 });
 
 test('dangling depends_on shows as blocked; done dependency does not', () => {
@@ -66,8 +66,8 @@ test('dangling depends_on shows as blocked; done dependency does not', () => {
   });
   const s = reduce(initialState({ tree: t, cols: 120, rows: 24 }), key('right')).state;
   const o = lines(s);
-  assert.match(find(o, 'Dangling card'), /!\s*Dangling card/);
-  assert.doesNotMatch(find(o, 'Satisfied card'), /[!<>]\s*Satisfied card/);
+  assert.match(find(o, 'Dangling card'), /^\[ \]!/);
+  assert.match(find(o, 'Satisfied card'), /^\[ \]  /);
 });
 
 test('off-screen related card shows a +n indicator on its column header', () => {
@@ -75,7 +75,7 @@ test('off-screen related card shows a +n indicator on its column header', () => 
   const t = tree({ todo: [...many, task('t-last', 'Last dep', 'todo', 'alpha', 1, ['t-0'])] });
   let s = reduce(initialState({ tree: t, cols: 120, rows: 12 }), key('right')).state; // highlight t-0 (top)
   const header = render(s, { cols: 120, rows: 12, color: false })[1];
-  assert.match(header, /TODO 31[^A-Z]*\+1/);
+  assert.match(header, /Todo 31 \+1/);
 });
 
 test('dependency logic is imported from app/board-dependencies.js, not re-implemented', () => {

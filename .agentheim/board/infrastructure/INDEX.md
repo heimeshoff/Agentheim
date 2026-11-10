@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 2
-- **Doing:** 1
-- **Done:** 60
+- **Doing:** 0
+- **Done:** 61
 <!-- task-counts:end -->
 
 ### Todo
@@ -24,11 +24,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-sbk04** — The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b (feature) — `doing/infrastructure-sbk04-tui-tabbed-one-column-layout.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-sbk04** — The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b (feature) — `done/infrastructure-sbk04-tui-tabbed-one-column-layout.md`
 - **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `done/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`
 - **infrastructure-p9d4m** — Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with > (feature) — `done/infrastructure-p9d4m-terminal-board-cards-show-a-or-checkbox-drop-the-cursor-chev.md`
 - **infrastructure-k7w2r** — The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles (feature) — `done/infrastructure-k7w2r-the-terminal-board-shows-h-for-help-with-a-line-by-line-help.md`

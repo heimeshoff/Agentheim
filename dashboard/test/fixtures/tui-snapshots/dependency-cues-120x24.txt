@@ -1,12 +1,10 @@
- Demo - board                                                                                                           
- BACKLOG 0                     TODO 3                        DOING 0                       DONE 0                       
-                               alpha                                                                                    
-                              [ ]! Blocked card                                                                         
-                                                                                                                        
-                              [ ]< Blocking card                                                                        
-                                                                                                                        
-                              [ ]  Free card                                                                            
-                                                                                                                        
+ agentheim · Demo                                                                                           BC: all (b) 
+Backlog 0 │ Todo 3 │ Doing 0 │ Done 0                                                                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+alpha                                                                                                                   
+[ ]! t-blocked  feature  Blocked card                                                                               ⛓ 1 
+[ ]< t-blocker  feature  Blocking card                                                                                  
+[ ]  t-free     feature  Free card                                                                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -21,4 +19,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
- h for help                                                                                                             
+                                                                                                                        
+── ▲ needs: t-blocker ──────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                 ? help 

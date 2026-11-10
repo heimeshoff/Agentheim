@@ -40,3 +40,16 @@ export function dependencyCues(allTickets, highlighted) {
   const kindOf = (t) => (waitingOn.has(t.id) ? 'blocker' : dependents.has(t.id) ? 'dependent' : isBlocked(t, byId) ? 'blocked' : null);
   return { cueFor, kindOf, related: new Set([...waitingOn, ...dependents]) };
 }
+
+/** The highlighted card's dependencies as footer text: "▲ needs: ✓ done-id  open-id  ? gone-id (missing)". Empty when none. */
+export function needsText(ticket, allTickets) {
+  const deps = ticket && Array.isArray(ticket.dependsOn) ? ticket.dependsOn : [];
+  if (deps.length === 0) return '';
+  const byId = new Map(allTickets.map((t) => [t.id, t]));
+  const parts = deps.map((d) => {
+    const t = byId.get(d);
+    if (!t) return `? ${d} (missing)`;
+    return t.status === 'done' ? `✓ ${d}` : d;
+  });
+  return `▲ needs: ${parts.join('  ')}`;
+}

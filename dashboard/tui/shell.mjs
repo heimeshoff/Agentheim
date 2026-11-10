@@ -18,7 +18,7 @@ export const SEQ_KEYS = {
   '\x1b[1~': 'home', '\x1b[4~': 'end', '\x1bOH': 'home', '\x1bOF': 'end',
   '\x1bOA': 'up', '\x1bOB': 'down', '\x1bOC': 'right', '\x1bOD': 'left',
 };
-export const CHAR_KEYS = { h: 'help', q: 'quit', '\x03': 'quit',
+export const CHAR_KEYS = { h: 'help', '?': 'help', b: 'filter', q: 'quit', '\x03': 'quit',
   ' ': 'space', '\r': 'enter', '\n': 'enter', a: 'column', w: 'work', r: 'refine', p: 'promote', x: 'dismiss', c: 'capture' };
 
 /** Decode one stdin chunk into key names (unknown input is dropped). */

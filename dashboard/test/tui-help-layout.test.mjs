@@ -6,7 +6,6 @@ import { reduce, initialState, selectedTicket } from '../tui/reducer.mjs';
 import { render } from '../tui/render.mjs';
 import { decodeKeys, CHAR_KEYS, SEQ_KEYS } from '../tui/shell.mjs';
 import { HELP_ITEMS } from '../tui/help.mjs';
-import { wrapText, columnWidths, textWidth } from '../tui/layout.mjs';
 
 const ESC = String.fromCharCode(27);
 const key = (k) => ({ type: 'key', key: k });
@@ -30,15 +29,15 @@ const lines = (s, o = {}) => {
   return o.color ? out : stripped(out);
 };
 
-test('footer is exactly one line reading h for help; the legend and shortcut lines are gone', () => {
+test('the footer is exactly one line ending in ? help; the legend and shortcut lines are gone', () => {
   const o = lines(initialState({ tree: small(), cols: 120, rows: 30 }));
-  assert.equal(o[o.length - 1].trim(), 'h for help');
-  assert.equal(o[o.length - 2].trim(), '', 'no legend line above the footer');
+  assert.ok(o[o.length - 1].trimEnd().endsWith('? help'));
+  assert.match(o[o.length - 2], /^─+$/, 'only the dependency rule sits above the footer (no legend line)');
   const all = o.join('\n');
   assert.ok(!all.includes('held by highlight') && !all.includes('spc sel'));
 });
 
-test('h opens the help box listing keys and marks one per line; esc, q and h close it', () => {
+test('h or ? opens the help box listing keys and marks one per line; esc, q, h and ? close it', () => {
   const s0 = initialState({ tree: small(), cols: 120, rows: 30 });
   const open = press(s0, 'help');
   assert.equal(open.help, true);
@@ -48,6 +47,7 @@ test('h opens the help box listing keys and marks one per line; esc, q and h clo
     assert.equal(o.filter((l) => l.includes(frag)).length, 1, frag);
   }
   assert.ok(o.every((l) => l.length === 120));
+  assert.deepEqual(decodeKeys('?'), ['help']);
   for (const closer of ['escape', 'quit', 'help']) {
     const r = reduce(open, key(closer));
     assert.equal(r.state.help, false, closer + ' closes');
@@ -57,7 +57,7 @@ test('h opens the help box listing keys and marks one per line; esc, q and h clo
 
 test('while help is open board keys change nothing and emit no effect', () => {
   const open = press(initialState({ tree: small(), cols: 120, rows: 30 }), 'right', 'help');
-  for (const k of ['space', 'work', 'refine', 'promote', 'dismiss', 'column', 'down', 'up', 'left', 'right', 'enter', 'capture']) {
+  for (const k of ['space', 'work', 'refine', 'promote', 'dismiss', 'column', 'down', 'up', 'left', 'right', 'enter', 'capture', 'filter']) {
     const r = reduce(open, key(k));
     assert.deepEqual(r.effects, [], k);
     assert.deepEqual(r.state, { ...open, message: null }, k);
@@ -82,7 +82,7 @@ test('every decoder key is documented in the help box or proven a no-op in every
       assert.deepEqual(r.state, { ...st, message: null }, k + ' must be a no-op');
     }
   }
-  for (const k of ['escape', 'up', 'refine', 'promote', 'dismiss', 'work', 'column', 'enter', 'capture', 'help', 'quit', 'space']) {
+  for (const k of ['escape', 'up', 'refine', 'promote', 'dismiss', 'work', 'column', 'enter', 'capture', 'help', 'quit', 'space', 'filter']) {
     assert.ok(documented.has(k), k + ' documented');
   }
 });
@@ -101,8 +101,8 @@ test('cue marks sit at the card start with distinct SGR colours; glyphs distingu
   const t = tree({ todo: [task('t-b', 'Blocked card', 'todo', 30, ['t-x']), task('t-x', 'Blocker card', 'todo', 20), task('t-f', 'Free card', 'todo', 10)] });
   const s = press(initialState({ tree: t, cols: 120, rows: 30 }), 'right'); // highlight Blocked card
   const plain = lines(s).join('\n');
-  assert.match(plain, /^.{30}\[ \]! Blocked card/m);
-  assert.match(plain, /< Blocker card/);
+  assert.match(plain, /^\[ \]! .*Blocked card/m);
+  assert.match(plain, /^\[ \]< .*Blocker card/m);
   const coloured = lines(s, { color: true }).join('\n');
   const sgr = (text) => {
     const m = new RegExp(ESC + '\\[([0-9;]*)m[^\\n]*?' + text).exec(coloured);
@@ -124,50 +124,51 @@ test('cue marks sit at the card start with distinct SGR colours; glyphs distingu
   assert.notEqual(plainBlocked, blockedCode, 'blocked differs from dependent');
 });
 
-test('consecutive cards are separated by one blank line', () => {
-  const o = lines(initialState({ tree: small(), cols: 120, rows: 30 }));
+test('consecutive cards are on consecutive rows: no blank gap line between them', () => {
+  const o = lines(press(initialState({ tree: small(), cols: 120, rows: 30 }), 'right'));
   const at = (t) => o.findIndex((l) => l.includes(t));
-  assert.equal(at('Second card') - at('First card'), 2);
-  assert.equal(at('Third card') - at('Second card'), 2);
-  assert.equal(o[at('First card') + 1].slice(30, 60).trim(), '');
+  assert.equal(at('Second card') - at('First card'), 1);
+  assert.equal(at('Third card') - at('Second card'), 1);
 });
 
-test('a title longer than the column wraps with no characters lost; the card is one navigation stop', () => {
+test('a title longer than the row is truncated with an ellipsis; every card is exactly one line', () => {
   const long = 'Alpha beta gamma delta epsilon zetaetaiotakappalambdamuxinuomicron pi rho';
   const t = tree({ todo: [task('t-1', long, 'todo', 30), task('t-2', 'Next', 'todo', 20)] });
   const cols = 60;
   const s = press(initialState({ tree: t, cols, rows: 30 }), 'right');
-  const o = render(s, { cols, rows: 30, color: false });
-  const w = columnWidths(cols)[1];
-  const body = stripped(o).map((l) => l.slice(15, 15 + w));
-  const first = body.findIndex((l) => l.startsWith('[ ]'));
-  const parts = [];
-  for (let i = first; i < body.length && body[i].trim() !== ''; i++) parts.push(body[i].slice(5).trim());
-  assert.ok(parts.length > 2, 'wrapped onto several lines');
-  assert.equal(parts.join('').replace(/ /g, ''), long.replace(/ /g, ''), 'no characters lost');
-  assert.ok(body.slice(first + 1, first + parts.length).every((l) => l.startsWith('     ')), 'continuation lines indent under the title; only the first line carries the checkbox');
-  assert.ok(!body.some((l) => l.startsWith('>')), 'no cursor chevron');
-  assert.equal(selectedTicket(press(s, 'down')).id, 't-2', 'one down = next card, not next line');
-  assert.deepEqual(wrapText('abcdefghij', 4), ['abcd', 'efgh', 'ij']);
-  assert.ok(textWidth(columnWidths(cols)[0]) < columnWidths(cols)[0]);
+  const o = stripped(render(s, { cols, rows: 30, color: false }));
+  const first = o.findIndex((l) => l.startsWith('[ ]') && l.includes('Alpha beta'));
+  assert.ok(o[first].includes('…'), 'ellipsis marks the cut');
+  assert.equal(o[first].length, cols);
+  assert.ok(o[first + 1].startsWith('[ ]') && o[first + 1].includes('Next'), 'the next card is the very next row');
+  assert.equal(o.filter((l) => l.includes('pi rho')).length, 0, 'the cut tail is not repeated on a continuation line');
+  assert.equal(selectedTicket(press(s, 'down')).id, 't-2');
 });
 
-test('the highlighted card and its whole wrapped body stay visible while scrolling a long column', () => {
-  const many = Array.from({ length: 30 }, (_, i) => task(`t-${i}`, `Filler task number ${i} with a long enough title to wrap`, 'todo', 1000 - i));
+test('the highlighted card stays visible while scrolling a long tab, down and back up', () => {
+  const many = Array.from({ length: 30 }, (_, i) => task(`t-${i}`, `Filler task number ${i}`, 'todo', 1000 - i));
   const cols = 60;
   const rows = 14;
   let s = press(initialState({ tree: tree({ todo: many }), cols, rows }), 'right');
   for (let i = 0; i < 29; i++) {
     s = press(s, 'down');
-    const o = render(s, { cols, rows, color: false }).map((l) => l.slice(15, 30));
-    const hl = o.findIndex((l, n) => n > 1 && l.includes(ESC + '[7m')); // row 1 is the column header
-    assert.ok(hl > 1, 'highlight visible after ' + (i + 1) + ' downs');
-    // the continuation line of the highlighted card must be visible too
-    assert.ok(o[hl + 1] !== undefined && o[hl + 1].trim() !== '', 'whole wrapped card visible at step ' + i);
+    const o = render(s, { cols, rows, color: false });
+    const hl = o.findIndex((l, n) => n > 2 && l.includes(ESC + '[7m')); // rows 0-2 are title, tabs, rule
+    assert.ok(hl > 2, 'highlight visible after ' + (i + 1) + ' downs');
   }
   assert.ok(s.scroll.todo > 0);
   for (let i = 0; i < 40; i++) s = press(s, 'up');
   assert.equal(s.scroll.todo, 0);
+});
+
+test('the BC header above the first visible card stays visible when scrolling', () => {
+  const many = Array.from({ length: 20 }, (_, i) => task(`t-${i}`, `Filler ${i}`, 'todo', 1000 - i));
+  let s = press(initialState({ tree: tree({ todo: many }), cols: 60, rows: 10 }), 'right');
+  for (let i = 0; i < 12; i++) s = press(s, 'down');
+  const o = stripped(render(s, { cols: 60, rows: 10, color: false }));
+  assert.ok(o.length === 10 && o[3].trim() !== '');
+  s = press(s, ...Array(12).fill('up'));
+  assert.equal(stripped(render(s, { cols: 60, rows: 10, color: false }))[3].trim(), 'alpha');
 });
 
 test('the help box describes the checkbox, the highlight and the > < ! marks in plain words', async () => {
@@ -180,4 +181,6 @@ test('the help box describes the checkbox, the highlight and the > < ! marks in 
   assert.match(text, /^< - the highlighted task depends on this one/m);
   assert.match(text, /^! - this task is blocked/m);
   assert.doesNotMatch(text, /^\) /m);
+  assert.match(text, /^b - filter by BC/m);
+  assert.match(text, /^h or \? - show/m);
 });

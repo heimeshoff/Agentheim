@@ -175,14 +175,14 @@ test('a selected card is marked with a glyph, distinct from the highlight, with 
   const rawBody = render(state, { color: false }).join('\n');
   assert.ok(rawBody.includes(ESC + '[7m'), 'the highlight is reverse video even with colour off');
   const body = rawBody.replace(new RegExp(ESC + '\\[[0-9;]*m', 'g'), '');
-  const line = (id) => body.split('\n').map((l) => l.slice(30, 60)).find((l) => l.includes(`Title ${id}`));
-  assert.match(line('t-1'), /^\[\*\]  Title t-1/);
-  assert.match(line('t-2'), /^\[ \]  Title t-2/);
-  assert.match(line('t-3'), /^\[ \]  Title t-3/);
-  assert.ok(!body.includes('>  Title'), 'no cursor chevron');
+  const line = (id) => body.split('\n').find((l) => l.includes(`Title ${id}`));
+  assert.match(line('t-1'), /^\[\*\]  t-1 /);
+  assert.match(line('t-2'), /^\[ \]  t-2 /);
+  assert.match(line('t-3'), /^\[ \]  t-3 /);
+  assert.ok(!body.includes('>  t-'), 'no cursor chevron');
   const both = press(state, 'space').state; // highlighted AND selected
-  const l = render(both, { color: false }).join('\n').replace(new RegExp(ESC + '\\[[0-9;]*m', 'g'), '').split('\n').map((x) => x.slice(30, 60)).find((x) => x.includes('Title t-2'));
-  assert.match(l, /^\[\*\]  Title t-2/);
+  const l = render(both, { color: false }).join('\n').replace(new RegExp(ESC + '\\[[0-9;]*m', 'g'), '').split('\n').find((x) => x.includes('Title t-2'));
+  assert.match(l, /^\[\*\]  t-2 /);
 });
 
 test('clipboard interpreter picks the command per platform (injected platform and spawn)', () => {
