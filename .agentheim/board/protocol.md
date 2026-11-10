@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:44 -- Modeling / Dismissed: infrastructure-p4v7k
+
+**Type:** Modeling / Dismiss
+**Dismissed:**
+- infrastructure-p4v7k - TUI launch effect handles agent_not_ready and always passes --cwd; focus read from pane layout (infrastructure)
+
+---
+
 ## 2026-11-10 17:43 -- Modeling / Refined: infrastructure-p4v7k - TUI launch effect handles agent_not_ready and always passes --cwd; focus read from pane layout
 
 **Type:** Modeling / Refine
