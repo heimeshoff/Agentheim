@@ -5,6 +5,24 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 15:04 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~25m (builder-feedback follow-up)
+**Completed:** 1 (first-try PASS: 0, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 0
+**Lost-result escalations:** 0
+**Dispatches:** infrastructure-k7w2r: 2
+**Commits:** 4
+**Vision-conformance:** none — batch aligns with vision (direct builder feedback on the terminal board)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**Carry-over:** left behind (user WIP, 1 file) — scratch-edit.mjs, empty, untracked; no non-main worktrees; stranded RESULT sidecars removed
+
+---
+
 ## 2026-11-10 15:04 -- Task verified and completed: infrastructure-k7w2r - The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles
 
 **Type:** Work / Task completion
