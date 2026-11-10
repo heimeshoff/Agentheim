@@ -5,6 +5,25 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:41 -- Batch started: [agentic-workflow-mdzxh, infrastructure-mg284]
+
+**Type:** Work / Batch start
+**Tasks:** agentic-workflow-mdzxh - The modeling skill accepts several task ids for refine, promote and dismiss, handled together in one session, infrastructure-mg284 - Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting
+**Parallel:** yes (2 workers, wave 2 — alongside infrastructure-rch2v iteration-2 re-dispatch; mg284 is a PARTIAL run per builder: non-interactive Herdr CLI probes + a probe script, interactive key/mouse/resize items handed back to the builder)
+
+---
+
+## 2026-11-10 13:41 -- Verification failed: infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal (walking skeleton)
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal (walking skeleton)
+**Iteration:** 1 of 3
+**Reasons:** NO_COLOR acceptance criterion untested end-to-end — the test drives render() with color:false directly and never exercises colorEnabled(env) via runBoard
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-11-10 13:40 -- Task verified and completed: agentic-workflow-vfdhc - Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5
 
 **Type:** Work / Task completion

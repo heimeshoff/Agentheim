@@ -1,7 +1,7 @@
 ---
 id: infrastructure-mg284
 title: Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting
-status: todo
+status: doing
 type: spike
 context: infrastructure
 created: 2026-11-10

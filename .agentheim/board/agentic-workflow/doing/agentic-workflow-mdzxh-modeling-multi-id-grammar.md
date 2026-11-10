@@ -1,7 +1,7 @@
 ---
 id: agentic-workflow-mdzxh
 title: The modeling skill accepts several task ids for refine, promote and dismiss, handled together in one session
-status: todo
+status: doing
 type: feature
 context: agentic-workflow
 created: 2026-11-10
