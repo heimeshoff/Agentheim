@@ -5,6 +5,25 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 15:32 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~12m (builder-feedback follow-up)
+**Completed:** 1 (first-try PASS: 1, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 0
+**Lost-result escalations:** 0
+**Dispatches:** infrastructure-p9d4m: 1
+**Commits:** 5
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**README delta:** infrastructure README §Ubiquitous language — 3 replace ops anchor-missing (anchors carried the "(terminal board)" suffix; anchors stop before the first "("); reconciled by hand in a follow-up commit, stale bullets replaced in place
+**Carry-over:** left behind (user WIP, 1 file) — scratch-edit.mjs, empty, untracked
+
+---
+
 ## 2026-11-10 15:31 -- Task verified and completed: infrastructure-p9d4m - Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
 
 **Type:** Work / Task completion
