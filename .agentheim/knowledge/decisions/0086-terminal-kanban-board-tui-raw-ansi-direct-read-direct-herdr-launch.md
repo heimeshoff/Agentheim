@@ -116,3 +116,17 @@ against ADR-0038's ruling. Reversible: the TUI is additive and deletable.
 3. `pane neighbor` result shape when no neighbour exists; `pane get` on a closed id; which of `--focus` or
    `--no-focus` is right after a TUI launch (builder preference).
 4. `agent start` into a pane split from a non-focused pane: confirm it behaves as in ADR-0082's amendment.
+
+## Amendment (2026-11-10, infrastructure-mg284)
+
+The terminal/Herdr spike (partial run: the non-interactive probes were observed on a live Herdr 0.9.x; SGR mouse reporting and a real-keyboard/real-window run are still pending the builder) confirms the decision and refines §3 and the residual unknowns:
+
+- **Env vars confirmed.** `HERDR_PANE_ID`, `HERDR_TAB_ID`, `HERDR_WORKSPACE_ID` (plus `HERDR_ENV=1`, `HERDR_BIN_PATH`, `HERDR_SOCKET_PATH`, `TERM_PROGRAM=herdr`) are present in a pane process and survive shell shim -> `node` launcher -> `spawn(..., {stdio:'inherit'})` -> child, `HERDR_PANE_ID` being the pane's own id (the board pane). Unknown 3's env premise holds.
+- **§3 `pane neighbor` shape.** With no neighbour the command exits 0 and returns a `neighbor` object WITHOUT a `neighbor_pane_id` key (it is not an error and not an empty result); with one, `neighbor_pane_id` is present. The response embeds the whole tab layout; read only `.result.neighbor.neighbor_pane_id`, absent meaning "none".
+- **§3 `pane get` on a closed pane.** Exits 1 with `{"error":{"code":"pane_not_found"}}`. Pane ids are not reused. The anchor validation is `exit != 0` / `error.code == "pane_not_found"`.
+- **§3 non-focused split + `agent start` (unknown 4).** `pane split --pane <non-focused> --direction ... --no-focus` splits the named pane (not the focused one) and `agent start` into the new pane detects the agent there. Two refinements: every `pane split` MUST pass `--cwd <project root>` (a split without it inherits the source pane's live shell cwd, which can be an untrusted folder), and `agent start` may return error `agent_not_ready` although the agent did launch (blocked at a startup dialog); the launch effect treats that code as "launched, needs the builder", not as a failed launch.
+- **§3 focus.** `--focus` moves UI focus and `pane layout.focused_pane_id` to the newly split pane; `--no-focus` leaves it on the previously focused pane. Which of the two the TUI uses remains the builder's choice. Read focus only from `pane layout`; `pane list`'s `focused` field disagreed with it in several snapshots.
+- **Resize (part of unknown 1).** Confirmed: a Node child in a Herdr pane receives `process.stdout` `'resize'` events, with `columns`/`rows` updated, when sibling panes are split/closed.
+- **Raw keys (part of unknown 1).** Confirmed in a Herdr pane for keys injected via `pane send-keys` (CSI-form arrows, CR Enter, lone ESC); real-keyboard timing and the plain Windows Terminal half are PENDING the builder's probe run.
+- **OSC 52 (unknown 2, clipboard half).** Confirmed end to end: a Herdr pane process's OSC 52 write reached the Windows clipboard (read back with `Get-Clipboard`). It stays the ladder's universal last resort (host-terminal dependent); PowerShell `Set-Clipboard` stays first on win32.
+- **Still open.** SGR mouse reporting (1000/1006) under ConPTY, outside and inside a Herdr pane (unknowns 1 and 2, mouse half), tracked by infrastructure-h8w2n.

@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:49 -- Task verified and completed: infrastructure-mg284 - Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting
+
+**Type:** Work / Task completion
+**Task:** infrastructure-mg284 - Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting
+**Summary:** partial Herdr/terminal spike — non-interactive probes observed, ADR-0086 amended, interactive half handed to the builder
+**Duration:** 16m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none (ADR-0086 amended)
+
+---
+
 ## 2026-11-10 13:48 -- Task verified and completed: agentic-workflow-mdzxh - The modeling skill accepts several task ids for refine, promote and dismiss, handled together in one session
 
 **Type:** Work / Task completion
