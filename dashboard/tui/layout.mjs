@@ -10,7 +10,7 @@ export function columnWidths(cols) {
 }
 
 /** Cells reserved at a card's start: cursor `>`, select `*`, dependency mark. */
-export const PREFIX = 3;
+export const PREFIX = 5; // "[ ]" checkbox, one dependency-mark cell, one space
 
 /** Width available to title text inside a column of `width` cells (1 trailing spare). */
 export function textWidth(width) {

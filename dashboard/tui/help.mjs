@@ -23,7 +23,8 @@ export const MARK_ITEMS = [
   `${CUE.blocker} - the highlighted task depends on this one`,
   `${CUE.dependent} - this task depends on the highlighted one`,
   '+n - n related tasks are scrolled out of view (shown in the column header)',
-  '> marks the highlighted card, * marks a selected card',
+  '[ ] - every card has a checkbox; [*] means the card is selected',
+  'The highlighted card is shown in reverse video (light block), no marker',
 ];
 
 /** All help lines in display order (keys, a blank line, then marks). */

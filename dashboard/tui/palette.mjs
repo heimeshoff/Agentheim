@@ -17,6 +17,8 @@ const CODES = {
   blocked: 95, // bright magenta: blocked by something not done
 };
 
+const COLOURLESS = new Set(['select']);
+
 /** True when colour output is allowed for the given environment. */
 export function colorEnabled(env = process.env) {
   const v = env && env.NO_COLOR;
@@ -25,8 +27,9 @@ export function colorEnabled(env = process.env) {
 
 /** Wrap `text` in the named style; identity when colour is off. */
 export function paint(text, style, color) {
-  if (!color) return text;
-  const codes = (Array.isArray(style) ? style : [style]).map((s) => CODES[s]).filter((c) => c !== undefined);
+  // NO_COLOR suppresses colour only: reverse video stays so the highlight is visible.
+  const names = (Array.isArray(style) ? style : [style]).filter((s) => color || COLOURLESS.has(s));
+  const codes = names.map((s) => CODES[s]).filter((c) => c !== undefined);
   if (codes.length === 0) return text;
   return `\x1b[${codes.join(';')}m${text}\x1b[0m`;
 }

@@ -22,7 +22,13 @@ function tree(lifecycle) {
 const small = () => tree({
   todo: [task('t-1', 'First card', 'todo', 30), task('t-2', 'Second card', 'todo', 20), task('t-3', 'Third card', 'todo', 10)],
 });
-const lines = (s, o = {}) => render(s, { cols: 120, rows: 30, color: false, ...o });
+const SGR_G = new RegExp(String.fromCharCode(27) + '\\[[0-9;]*m', 'g');
+// colour-off output keeps reverse video for the highlight; strip it for positional assertions
+const stripped = (ls) => ls.map((l) => l.replace(SGR_G, ''));
+const lines = (s, o = {}) => {
+  const out = render(s, { cols: 120, rows: 30, color: false, ...o });
+  return o.color ? out : stripped(out);
+};
 
 test('footer is exactly one line reading h for help; the legend and shortcut lines are gone', () => {
   const o = lines(initialState({ tree: small(), cols: 120, rows: 30 }));
@@ -95,8 +101,8 @@ test('cue marks sit at the card start with distinct SGR colours; glyphs distingu
   const t = tree({ todo: [task('t-b', 'Blocked card', 'todo', 30, ['t-x']), task('t-x', 'Blocker card', 'todo', 20), task('t-f', 'Free card', 'todo', 10)] });
   const s = press(initialState({ tree: t, cols: 120, rows: 30 }), 'right'); // highlight Blocked card
   const plain = lines(s).join('\n');
-  assert.match(plain, /^.{30}>  ?!Blocked card|^.{30}> !Blocked card/m);
-  assert.match(plain, /<Blocker card/);
+  assert.match(plain, /^.{30}\[ \]! Blocked card/m);
+  assert.match(plain, /< Blocker card/);
   const coloured = lines(s, { color: true }).join('\n');
   const sgr = (text) => {
     const m = new RegExp(ESC + '\\[([0-9;]*)m[^\\n]*?' + text).exec(coloured);
@@ -133,13 +139,14 @@ test('a title longer than the column wraps with no characters lost; the card is 
   const s = press(initialState({ tree: t, cols, rows: 30 }), 'right');
   const o = render(s, { cols, rows: 30, color: false });
   const w = columnWidths(cols)[1];
-  const body = o.map((l) => l.slice(15, 15 + w));
-  const first = body.findIndex((l) => l.startsWith('>'));
+  const body = stripped(o).map((l) => l.slice(15, 15 + w));
+  const first = body.findIndex((l) => l.startsWith('[ ]'));
   const parts = [];
-  for (let i = first; i < body.length && body[i].trim() !== ''; i++) parts.push(body[i].slice(3).trim());
+  for (let i = first; i < body.length && body[i].trim() !== ''; i++) parts.push(body[i].slice(5).trim());
   assert.ok(parts.length > 2, 'wrapped onto several lines');
   assert.equal(parts.join('').replace(/ /g, ''), long.replace(/ /g, ''), 'no characters lost');
-  assert.ok(body.slice(first + 1).filter((l) => l.startsWith('>')).length === 0, 'only the first line carries the cursor');
+  assert.ok(body.slice(first + 1, first + parts.length).every((l) => l.startsWith('     ')), 'continuation lines indent under the title; only the first line carries the checkbox');
+  assert.ok(!body.some((l) => l.startsWith('>')), 'no cursor chevron');
   assert.equal(selectedTicket(press(s, 'down')).id, 't-2', 'one down = next card, not next line');
   assert.deepEqual(wrapText('abcdefghij', 4), ['abcd', 'efgh', 'ij']);
   assert.ok(textWidth(columnWidths(cols)[0]) < columnWidths(cols)[0]);
@@ -153,7 +160,7 @@ test('the highlighted card and its whole wrapped body stay visible while scrolli
   for (let i = 0; i < 29; i++) {
     s = press(s, 'down');
     const o = render(s, { cols, rows, color: false }).map((l) => l.slice(15, 30));
-    const hl = o.findIndex((l) => l.startsWith('>'));
+    const hl = o.findIndex((l, n) => n > 1 && l.includes(ESC + '[7m')); // row 1 is the column header
     assert.ok(hl > 1, 'highlight visible after ' + (i + 1) + ' downs');
     // the continuation line of the highlighted card must be visible too
     assert.ok(o[hl + 1] !== undefined && o[hl + 1].trim() !== '', 'whole wrapped card visible at step ' + i);
@@ -161,4 +168,16 @@ test('the highlighted card and its whole wrapped body stay visible while scrolli
   assert.ok(s.scroll.todo > 0);
   for (let i = 0; i < 40; i++) s = press(s, 'up');
   assert.equal(s.scroll.todo, 0);
+});
+
+test('the help box describes the checkbox, the highlight and the > < ! marks in plain words', async () => {
+  const { helpLines } = await import('../tui/help.mjs');
+  const text = helpLines().join('\n');
+  assert.match(text, /\[ \]/);
+  assert.match(text, /\[\*\]/);
+  assert.match(text, /highlighted card.*reverse video/);
+  assert.match(text, /^> - this task depends on the highlighted one/m);
+  assert.match(text, /^< - the highlighted task depends on this one/m);
+  assert.match(text, /^! - this task is blocked/m);
+  assert.doesNotMatch(text, /^\) /m);
 });

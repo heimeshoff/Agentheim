@@ -21,7 +21,12 @@ const base = () => tree({
   // mtime-desc: Blocked(30) first, Blocker(20), Free(10)
   todo: [task('t-blocked', 'Blocked card', 'todo', 'alpha', 30, ['t-blocker']), task('t-blocker', 'Blocking card', 'todo', 'alpha', 20), task('t-free', 'Free card', 'todo', 'alpha', 10)],
 });
-const lines = (s, color = false) => render(s, { cols: 120, rows: 24, color });
+const SGR_G = new RegExp(ESC + '\\[[0-9;]*m', 'g');
+// colour-off output keeps reverse video for the highlight; strip it for positional assertions
+const lines = (s, color = false) => {
+  const out = render(s, { cols: 120, rows: 24, color });
+  return color ? out : out.map((l) => l.replace(SGR_G, ''));
+};
 const find = (ls, t) => ls.find((l) => l.includes(t));
 
 test('snapshot: blocked, blocking and independent cards differ by glyph; marks sit at the card start', () => {
@@ -29,7 +34,7 @@ test('snapshot: blocked, blocking and independent cards differ by glyph; marks s
   const o = lines(s);
   assert.match(find(o, 'Blocked card'), /!\s*Blocked card/, 'blocked marker');
   assert.match(find(o, 'Blocking card'), /<\s*Blocking card/, 'blocker marker');
-  assert.doesNotMatch(find(o, 'Free card'), /[!<)]\s*Free card/, 'independent unmarked');
+  assert.doesNotMatch(find(o, 'Free card'), /[!<>]\s*Free card/, 'independent unmarked');
   assert.ok(!o.some((l) => l.includes('held by highlight')), 'the old legend line is gone');
   const file = path.join(here, 'fixtures', 'tui-snapshots', 'dependency-cues-120x24.txt');
   const out = o.join('\n') + '\n';
@@ -42,13 +47,15 @@ test('highlighting the blocker marks its dependent', () => {
   s = reduce(s, key('right')).state; // todo column
   s = reduce(s, key('down')).state; // Blocking card
   const o = lines(s);
-  assert.match(find(o, 'Blocked card'), /\)\s*Blocked card/);
+  assert.match(find(o, 'Blocked card'), />\s*Blocked card/);
+  assert.ok(!o.some((l) => l.includes(')')), 'the old ) mark is gone');
 });
 
-test('colour off: no SGR yet cues stay as glyphs; colour on still carries them', () => {
+test('colour off: no colour SGR yet cues stay as glyphs; colour on still carries them', () => {
   let s = initialState({ tree: base(), cols: 120, rows: 24 });
   s = reduce(s, key('right')).state;
-  assert.ok(!lines(s, false).join('').includes(ESC));
+  const raw = render(s, { cols: 120, rows: 24, color: false }).join('');
+  assert.doesNotMatch(raw, new RegExp(ESC + '\\[(?:[0-9;]*;)?(?:3[0-7]|9[0-7]|4[0-7]|10[0-7]|38|48)(?:;[0-9;]*)?m'));
   assert.match(find(lines(s, false), 'Blocking card'), /<\s*Blocking card/);
 });
 
@@ -60,7 +67,7 @@ test('dangling depends_on shows as blocked; done dependency does not', () => {
   const s = reduce(initialState({ tree: t, cols: 120, rows: 24 }), key('right')).state;
   const o = lines(s);
   assert.match(find(o, 'Dangling card'), /!\s*Dangling card/);
-  assert.doesNotMatch(find(o, 'Satisfied card'), /[!<)]\s*Satisfied card/);
+  assert.doesNotMatch(find(o, 'Satisfied card'), /[!<>]\s*Satisfied card/);
 });
 
 test('off-screen related card shows a +n indicator on its column header', () => {

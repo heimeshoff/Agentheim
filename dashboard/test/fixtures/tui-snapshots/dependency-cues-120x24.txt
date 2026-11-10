@@ -1,11 +1,11 @@
  Demo - board                                                                                                           
  BACKLOG 0                     TODO 3                        DOING 0                       DONE 0                       
                                alpha                                                                                    
-                              > !Blocked card                                                                           
+                              [ ]! Blocked card                                                                         
                                                                                                                         
-                                <Blocking card                                                                          
+                              [ ]< Blocking card                                                                        
                                                                                                                         
-                                 Free card                                                                              
+                              [ ]  Free card                                                                            
                                                                                                                         
                                                                                                                         
                                                                                                                         

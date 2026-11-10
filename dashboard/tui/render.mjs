@@ -65,7 +65,7 @@ export function render(state, { cols, rows, color = true } = {}) {
       const t = line.ticket;
       const selected = i === state.col && line.idx === state.rows[c];
       const mark = line.first
-        ? `${selected ? '>' : ' '}${state.selection.includes(t.id) ? '*' : ' '}${cues.cueFor(t)}`
+        ? `[${state.selection.includes(t.id) ? '*' : ' '}]${cues.cueFor(t)} `
         : ' '.repeat(PREFIX);
       const cell = fit(mark + line.text, w);
       const kind = cues.kindOf(t);
@@ -86,7 +86,8 @@ export function render(state, { cols, rows, color = true } = {}) {
 
 /** Centre the help box over the (plain) board; the box itself is painted. */
 function overlayHelp(state, st, { cols, rows, color }) {
-  const plain = render({ ...st, help: false }, { cols, rows, color: false });
+  // strip SGR (reverse video survives colour-off) so the box can be sliced in by column
+  const plain = render({ ...st, help: false }, { cols, rows, color: false }).map((l) => l.replace(/\x1b\[[0-9;]*m/g, ''));
   const box = helpBox(cols, rows);
   const top = Math.max(0, Math.floor((rows - box.length) / 2));
   const left = Math.max(0, Math.floor((cols - box[0].length) / 2));

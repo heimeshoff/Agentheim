@@ -1,17 +1,17 @@
  Demo - board                                                                   
  BACKLOG 3           TODO 1              DOING 1             DONE 2             
  alpha               alpha               beta                alpha              
->  Alpha backlog       Alpha todo          Beta doing          Alpha done new   
-   two with a very                                                              
-   long title that                                             Alpha done old   
-   must be                                                                      
-   truncated                                                                    
+[ ]  Alpha backlog  [ ]  Alpha todo     [ ]  Beta doing     [ ]  Alpha done new 
+     two with a                                                                 
+     very long                                              [ ]  Alpha done old 
+     title that                                                                 
+     must be                                                                    
+     truncated                                                                  
                                                                                 
-   Alpha backlog                                                                
-   one                                                                          
+[ ]  Alpha backlog                                                              
+     one                                                                        
  beta                                                                           
-   Beta backlog                                                                 
-                                                                                
+[ ]  Beta backlog                                                               
                                                                                 
                                                                                 
                                                                                 

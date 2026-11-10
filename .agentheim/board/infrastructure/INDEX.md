@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 5
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 58
+- **Doing:** 0
+- **Done:** 59
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-p9d4m** — Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with > (feature) — `doing/infrastructure-p9d4m-terminal-board-cards-show-a-or-checkbox-drop-the-cursor-chev.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-p9d4m** — Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with > (feature) — `done/infrastructure-p9d4m-terminal-board-cards-show-a-or-checkbox-drop-the-cursor-chev.md`
 - **infrastructure-k7w2r** — The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles (feature) — `done/infrastructure-k7w2r-the-terminal-board-shows-h-for-help-with-a-line-by-line-help.md`
 - **infrastructure-m70rr** — A capture prompt line on the terminal board launches a modeling session from typed text (feature) — `done/infrastructure-m70rr-tui-capture-prompt-line.md`
 - **infrastructure-zxv5y** — The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable (feature) — `done/infrastructure-zxv5y-tui-read-task-markdown.md`

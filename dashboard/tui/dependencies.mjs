@@ -6,7 +6,7 @@
 // dangling id keeps the card blocked.
 import { resolveHoverDependencies } from '../app/board-dependencies.js';
 
-export const CUE = { blocked: '!', blocker: '<', dependent: ')' };
+export const CUE = { blocked: '!', blocker: '<', dependent: '>' };
 
 /** True when the ticket is not done and some depends_on is not a done ticket (dangling => true). */
 export function isBlocked(ticket, byId) {

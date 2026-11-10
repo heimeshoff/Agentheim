@@ -15,6 +15,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const SNAP_DIR = path.join(here, 'fixtures', 'tui-snapshots');
 const ESC = String.fromCharCode(27);
 const SGR = new RegExp(ESC + '\\[[0-9;]*m');
+const stripSgr = (l) => l.replace(new RegExp(ESC + '\\[[0-9;]*m', 'g'), '');
+// colour SGR: 30-37, 90-97, 40-47, 100-107, 38;... and 48;... (never allowed under NO_COLOR)
+const COLOUR_SGR = new RegExp(ESC + '\\[(?:[0-9;]*;)?(?:3[0-7]|9[0-7]|4[0-7]|10[0-7]|38|48)(?:;[0-9;]*)?m');
+const REVERSE_SGR = new RegExp(ESC + '\\[(?:[0-9;]*;)?7(?:;[0-9;]*)?m');
 
 function task(id, title, folder, context, mtimeMs) {
   return { id, title, status: folder, type: 'feature', context, path: `x/${id}.md`, mtimeMs };
@@ -47,7 +51,10 @@ const press = (s, ...ks) => ks.reduce((st, k) => reduce(st, key(k)).state, s);
 for (const [cols, rows] of [[80, 24], [120, 40]]) {
   test(`render snapshot ${cols}x${rows}`, () => {
     const s = initialState({ tree: fixtureTree(), cols, rows });
-    const lines = render(s, { cols, rows, color: false });
+    const raw = render(s, { cols, rows, color: false });
+    assert.ok(raw.some((l) => REVERSE_SGR.test(l)), 'highlight is reverse video even with colour off');
+    assert.ok(!raw.some((l) => COLOUR_SGR.test(l)), 'no colour SGR with colour off');
+    const lines = raw.map(stripSgr);
     assert.equal(lines.length, rows);
     for (const l of lines) assert.equal(l.length, cols);
     const out = lines.join('\n') + '\n';
@@ -111,15 +118,18 @@ test('a long column scrolls to keep the highlight visible', () => {
   s = press(s, 'right', 'right', 'right');
   for (let i = 0; i < 30; i++) s = press(s, 'down');
   assert.ok(s.scroll.done > 0);
-  const out = render(s, { cols: 80, rows: 12, color: false }).join('\n');
-  assert.ok(out.includes('>  ' + selectedTicket(s).title));
+  const out = render(s, { cols: 80, rows: 12, color: false }).map(stripSgr).join('\n');
+  assert.ok(out.includes('[ ]  ' + selectedTicket(s).title));
+  assert.ok(!out.includes('>  ' + selectedTicket(s).title), 'no cursor chevron');
   for (let i = 0; i < 60; i++) s = press(s, 'up');
   assert.equal(s.scroll.done, 0);
 });
 
-test('NO_COLOR output has no SGR codes; colour output does', () => {
+test('NO_COLOR output has no colour SGR codes but keeps reverse video; colour output has colour', () => {
   const s = initialState({ tree: fixtureTree(), cols: 80, rows: 24 });
-  assert.doesNotMatch(render(s, { color: false }).join('\n'), SGR);
+  assert.doesNotMatch(render(s, { color: false }).join('\n'), COLOUR_SGR);
+  assert.match(render(s, { color: false }).join('\n'), REVERSE_SGR);
+  assert.match(render(s, { color: true }).join('\n'), COLOUR_SGR, 'the detector detects colour');
   assert.match(render(s, { color: true }).join('\n'), SGR);
 });
 
@@ -262,7 +272,8 @@ test('runBoard honours NO_COLOR: no SGR in stdout; without it SGR is emitted', a
     t.stdin.emit('data', ESC + '[B');
     t.stdin.emit('data', 'q');
     await p;
-    assert.equal(SGR.test(t.stdout.buf), expectSgr);
+    assert.equal(COLOUR_SGR.test(t.stdout.buf), expectSgr);
+    assert.ok(REVERSE_SGR.test(t.stdout.buf), 'reverse video present with or without NO_COLOR');
   }
 });
 

@@ -1,7 +1,7 @@
 ---
 id: infrastructure-p9d4m
 title: Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
-status: doing
+status: done
 type: feature
 context: infrastructure
 created: 2026-11-10
@@ -49,3 +49,10 @@ Update the infrastructure README terminal-board bullets via README_DELTA `replac
 current bullet verbatim into `expected`): "Card layout (terminal board)" (cursor `>`, selected `*`),
 "Dependency cues (terminal board)" (`)`), "Board selection (terminal board)" (`*` glyph / `>`
 highlight), and the "Terminal board" bullet's NO_COLOR wording if it says no SGR at all.
+
+## Outcome
+Terminal board cards: every card's first line starts with `[ ]` (or `[*]` when selected), followed by the one-cell dependency mark (`!` blocked, `<` the highlighted card depends on this, `>` this depends on the highlighted one, `)` removed) and a space; wrapped continuation lines indent 5 cells under the title (`PREFIX` 3 -> 5 in `dashboard/tui/layout.mjs`). The `>` cursor chevron is removed from `render.mjs`; the reverse-video highlight alone marks the card. `palette.mjs` `paint` now keeps the `select` (reverse video) style when colour is off (NO_COLOR suppresses colour only); `overlayHelp` strips SGR from its plain underlay so the help box can still be sliced in by column. `help.mjs` MARK_ITEMS now describe `[ ]`/`[*]` and the highlight; `dependencies.mjs` CUE.dependent is `>`.
+
+Tests adjusted because the markers legitimately changed (colour-off output now carries reverse video, so positional assertions strip SGR first): tui-board.test.mjs (snapshot test, scroll-highlight test, NO_COLOR render test and runBoard NO_COLOR test narrowed from "no SGR" to "no colour SGR" - a COLOUR_SGR regex covering 30-37, 90-97, 40-47, 100-107, 38;/48; - and each now also asserts the reverse-video code is present; the detector is itself checked against colour-on output), tui-dependency-cues.test.mjs (`)` -> `>`, colour-off test narrowed), tui-help-layout.test.mjs (cue, wrap and scroll-visibility tests), tui-select-launch.test.mjs (selected-glyph test). One test added: help box describes checkbox, highlight and the `>` `<` `!` marks, and `)` is gone. Snapshots regenerated deliberately (UPDATE_SNAPSHOTS=1): board-80x24.txt, board-120x40.txt, dependency-cues-120x24.txt (reader-md snapshots show only a CRLF phantom, content unchanged). Full dashboard suite: 1178 pass, 0 fail.
+
+Left for the builder: [human-eye] the cards read clearly in a real Herdr pane.

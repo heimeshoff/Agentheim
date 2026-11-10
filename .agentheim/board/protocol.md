@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 15:31 -- Task verified and completed: infrastructure-p9d4m - Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
+
+**Type:** Work / Task completion
+**Task:** infrastructure-p9d4m - Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
+**Summary:** terminal board cards show a [ ] / [*] checkbox, no cursor chevron, > marks a task depending on the highlighted one
+**Duration:** 8m
+**Verification:** PASS (iteration 1)
+**Files changed:** 12
+**Tests added:** 1
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 15:25 -- Batch started: [infrastructure-p9d4m]
 
 **Type:** Work / Batch start
