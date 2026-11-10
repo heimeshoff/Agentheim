@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:37 -- Modeling / Promoted: infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
+
+**Type:** Modeling / Promote
+**BC:** infrastructure
+**From → To:** backlog → todo
+
+---
+
 ## 2026-11-10 17:37 -- Modeling / Refined: infrastructure-k3r7q - Narrow infrastructure-d060v - no right-click-only mouse action (Herdr keeps right-click)
 
 **Type:** Modeling / Refine

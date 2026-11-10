@@ -1,7 +1,7 @@
 ---
 id: infrastructure-d060v
 title: The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
-status: backlog
+status: todo
 type: feature
 context: infrastructure
 created: 2026-11-10
