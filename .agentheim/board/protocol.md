@@ -5,6 +5,25 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:34 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~5m
+**Completed:** 1 (first-try PASS: 1, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 0
+**Lost-result escalations:** 0
+**Dispatches:** infrastructure-h8w2n: 1
+**Commits:** 3
+**Result source:** infrastructure-h8w2n: sidecar · layout both+sentinel · sidecar present (the complete verb did not render this line in the task entry)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 0% product-facing / 100% harness / 0% bookkeeping (1 task)
+**Carry-over:** left behind (user WIP, 2 files)
+
+---
+
 ## 2026-11-10 17:34 -- Task verified and completed: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
 
 **Type:** Work / Task completion
