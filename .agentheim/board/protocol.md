@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 21:28 -- Batch started: [infrastructure-t4v8n, infrastructure-epa4a]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-t4v8n - Terminal board done cards cannot be selected and show no checkbox, infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
+**Parallel:** yes (2 workers; both touch dashboard/tui/render.mjs - squash-merge sequentially, t4v8n first)
+
+---
+
 ## 2026-11-10 18:25 -- Modeling / Captured: infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
 
 **Type:** Modeling / Capture

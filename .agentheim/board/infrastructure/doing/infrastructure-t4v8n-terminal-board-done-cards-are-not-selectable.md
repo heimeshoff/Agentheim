@@ -1,7 +1,7 @@
 ---
 id: infrastructure-t4v8n
 title: Terminal board done cards cannot be selected and show no checkbox
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10

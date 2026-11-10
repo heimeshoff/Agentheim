@@ -1,7 +1,7 @@
 ---
 id: infrastructure-epa4a
 title: The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10
