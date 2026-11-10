@@ -11,13 +11,15 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 2
 - **Doing:** 0
 - **Done:** 207
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **agentic-workflow-mdzxh** — The modeling skill accepts several task ids for refine, promote and dismiss, handled together in one session (feature) — `todo/agentic-workflow-mdzxh-modeling-multi-id-grammar.md`
+- **agentic-workflow-vfdhc** — Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5 (refactor) — `todo/agentic-workflow-vfdhc-selection-eligibility-and-id-array-commands.md`
 <!-- todo-list:end -->
 
 ### Doing

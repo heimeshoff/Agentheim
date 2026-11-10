@@ -5,6 +5,16 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:27 -- Modeling / Captured: terminal kanban board for Herdr panes (12 tasks)
+
+**Type:** Modeling / Capture
+**BC:** infrastructure, agentic-workflow
+**Filed to:** todo (infrastructure-mg284, agentic-workflow-vfdhc, infrastructure-zvzed, agentic-workflow-mdzxh, infrastructure-rch2v, infrastructure-c6q8x, infrastructure-fq5hh, infrastructure-zxv5y, infrastructure-m70rr, infrastructure-a79w7); backlog (infrastructure-d060v, infrastructure-mqbhr)
+**Summary:** A terminal kanban board for Herdr panes (`agentheim-dashboard board`): keyboard-first, mouse where the terminal allows, multi-select with refine / promote / work / dismiss on the eligible subset in one session, task reader, capture prompt, dependency cues, sessions opening beside the board pane. Decomposed into 12 tasks; walking skeleton is infrastructure-rch2v.
+**ADRs written:** ADR-0086 (proposed)
+
+---
+
 ## 2026-11-10 13:07 -- Modeling / Captured: infrastructure-zrcd1 - Bundle only the flowchart diagram type of mermaid, so a mermaid upgrade commits far less than ~3.3 MB of dist chunks
 
 **Type:** Modeling / Capture

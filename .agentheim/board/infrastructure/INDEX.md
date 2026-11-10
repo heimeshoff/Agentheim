@@ -10,14 +10,22 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 1
-- **Todo:** 0
+- **Backlog:** 3
+- **Todo:** 8
 - **Doing:** 0
 - **Done:** 49
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **infrastructure-a79w7** — The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it (feature) — `todo/infrastructure-a79w7-tui-dependency-cues.md`
+- **infrastructure-m70rr** — A capture prompt line on the terminal board launches a modeling session from typed text (feature) — `todo/infrastructure-m70rr-tui-capture-prompt-line.md`
+- **infrastructure-zxv5y** — The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable (feature) — `todo/infrastructure-zxv5y-tui-read-task-markdown.md`
+- **infrastructure-fq5hh** — Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session (feature) — `todo/infrastructure-fq5hh-tui-multi-id-modeling-actions.md`
+- **infrastructure-c6q8x** — The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command (feature) — `todo/infrastructure-c6q8x-tui-multiselect-and-work-launch.md`
+- **infrastructure-rch2v** — agentheim-dashboard board shows the kanban columns in the terminal with keyboard navigation and live refresh — the walking skeleton of the terminal board (feature) — `todo/infrastructure-rch2v-tui-board-skeleton.md`
+- **infrastructure-zvzed** — Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server (refactor) — `todo/infrastructure-zvzed-extract-herdr-launch-lib.md`
+- **infrastructure-mg284** — Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting (spike) — `todo/infrastructure-mg284-tui-terminal-herdr-facts.md`
 <!-- todo-list:end -->
 
 ### Doing
@@ -59,6 +67,8 @@ research touching this BC, and concept synthesis pages.
 
 ### Backlog
 <!-- backlog-list:start -->
+- **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `backlog/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
+- **infrastructure-d060v** — The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized (feature) — `backlog/infrastructure-d060v-tui-mouse-and-resize.md`
 - **infrastructure-zrcd1** — Bundle only the flowchart diagram type of mermaid, so a mermaid upgrade commits far less than ~3.3 MB of dist chunks (refactor) — `backlog/infrastructure-zrcd1-mermaid-flowchart-only-bundle.md`
 <!-- backlog-list:end -->
 
