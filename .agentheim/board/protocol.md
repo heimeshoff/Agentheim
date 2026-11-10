@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 15:25 -- Batch started: [infrastructure-p9d4m]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-p9d4m - Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
+**Parallel:** no (1 worker — builder feedback on the terminal board, the only ready task)
+
+---
+
 ## 2026-11-10 15:25 -- Modeling / Promoted: infrastructure-p9d4m - Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
 
 **Type:** Modeling / Promote

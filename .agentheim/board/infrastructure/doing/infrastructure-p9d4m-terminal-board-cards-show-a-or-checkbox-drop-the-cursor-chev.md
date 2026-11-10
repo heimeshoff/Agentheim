@@ -1,7 +1,7 @@
 ---
 id: infrastructure-p9d4m
 title: Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10
