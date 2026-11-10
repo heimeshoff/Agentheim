@@ -5,6 +5,16 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:37 -- Modeling / Refined: infrastructure-k3r7q - Narrow infrastructure-d060v - no right-click-only mouse action (Herdr keeps right-click)
+
+**Type:** Modeling / Refine
+**BC:** infrastructure
+**Status after:** backlog (its content is now applied to infrastructure-d060v)
+**Summary:** Applied the narrowing to infrastructure-d060v directly, since only modeling can edit task files and a worker could never carry this note out. d060v now states the no-right-click-only rule and cites the ADR-0086 amendment (2026-11-10, infrastructure-h8w2n). Mouse reporting is on in both environments, and keyboard-only is reframed as a defensive fallback. The stale spike-pending note is replaced. Two machine-checkable criteria were added: a right-click is a no-op, and a malformed SGR report is ignored.
+**Also refined:** infrastructure-d060v
+
+---
+
 ## 2026-11-10 17:34 -- Work session ended
 
 **Type:** Work / Session end
