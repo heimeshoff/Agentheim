@@ -5,6 +5,24 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 18:20 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 27m
+**Completed:** 2 (first-try PASS: 0, re-dispatched: 2, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 0
+**Lost-result escalations:** 0
+**Dispatches:** infrastructure-mqbhr: 2, infrastructure-d060v: 2
+**Commits:** 4
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (2 tasks)
+**Carry-over:** left behind (user WIP, 1 file)
+
+---
+
 ## 2026-11-10 18:20 -- Task verified and completed: infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
 
 **Type:** Work / Task completion
