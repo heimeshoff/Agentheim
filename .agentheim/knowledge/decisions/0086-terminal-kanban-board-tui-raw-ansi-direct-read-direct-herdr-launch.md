@@ -2,7 +2,7 @@
 id: ADR-0086
 title: Terminal kanban board (TUI) — raw ANSI on Node stdlib, direct tree read, direct Herdr launch beside the board, a `board` verb on agentheim-dashboard
 scope: infrastructure
-status: proposed
+status: accepted
 date: 2026-11-10
 related_tasks: [infrastructure-mg284, agentic-workflow-vfdhc, infrastructure-zvzed, agentic-workflow-mdzxh, infrastructure-rch2v, infrastructure-d060v, infrastructure-c6q8x, infrastructure-mqbhr, infrastructure-fq5hh, infrastructure-zxv5y, infrastructure-m70rr, infrastructure-a79w7]
 related_adrs: [2, 3, 6, 17, 22, 70, 71, 79, 82]

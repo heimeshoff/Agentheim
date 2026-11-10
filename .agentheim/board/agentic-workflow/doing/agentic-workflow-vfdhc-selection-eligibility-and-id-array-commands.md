@@ -1,7 +1,7 @@
 ---
 id: agentic-workflow-vfdhc
 title: Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5
-status: todo
+status: doing
 type: refactor
 context: agentic-workflow
 created: 2026-11-10

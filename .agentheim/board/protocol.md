@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:34 -- Batch started: [infrastructure-rch2v, agentic-workflow-vfdhc, infrastructure-zvzed]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal with keyboard navigation and live refresh — the walking skeleton of the terminal board, agentic-workflow-vfdhc - Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5, infrastructure-zvzed - Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server
+**Parallel:** yes (3 workers — cap 3; agentic-workflow-mdzxh and infrastructure-mg284 held to next wave; ADR-0086 accepted by builder at batch start)
+
+---
+
 ## 2026-11-10 13:27 -- Modeling / Captured: terminal kanban board for Herdr panes (12 tasks)
 
 **Type:** Modeling / Capture

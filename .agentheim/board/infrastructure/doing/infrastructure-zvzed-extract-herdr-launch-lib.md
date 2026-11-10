@@ -1,7 +1,7 @@
 ---
 id: infrastructure-zvzed
 title: Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server
-status: todo
+status: doing
 type: refactor
 context: infrastructure
 created: 2026-11-10
