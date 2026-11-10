@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:53 -- Batch started: [infrastructure-sbk04]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-sbk04 - The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b
+**Parallel:** scoped — builder named infrastructure-sbk04; 1 other ready task (infrastructure-mqbhr) not dispatched
+
+---
+
 ## 2026-11-10 17:49 -- Modeling / Refined: infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
 
 **Type:** Modeling / Refine

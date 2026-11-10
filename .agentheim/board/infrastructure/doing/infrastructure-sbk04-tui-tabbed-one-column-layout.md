@@ -1,7 +1,7 @@
 ---
 id: infrastructure-sbk04
 title: The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10
