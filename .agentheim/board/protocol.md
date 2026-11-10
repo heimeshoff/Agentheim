@@ -5,6 +5,24 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 18:24 -- Modeling / Refined: infrastructure-zrcd1 - Bundle only the flowchart diagram type of mermaid, so a mermaid upgrade commits far less than ~3.3 MB of dist chunks
+
+**Type:** Modeling / Refine
+**BC:** infrastructure
+**Status after:** backlog
+**Summary:** Measured the approach on the PR #6 tree: an allow-list on mermaid's own dynamic imports (flowDiagram + dagre + sizeCapture, everything else to one shared stub) takes dist/chunks from 3,431,003 bytes / 106 files to 765,113 bytes / 10 files. Criteria now carry a 900 KB / 20-chunk budget, a fail-loud build when an allow-list entry matches nothing, and an ADR-0083 amendment. Decided: katex stubbed, styleguide canvas left alone. Stays in backlog - both dependencies only exist on the unmerged PR #6.
+
+---
+
+## 2026-11-10 18:24 -- Modeling / Captured: infrastructure-t4v8n - Terminal board done cards cannot be selected and show no checkbox
+
+**Type:** Modeling / Capture
+**BC:** infrastructure
+**Filed to:** todo
+**Summary:** Done cards on the terminal board lose their checkbox and can no longer be selected by key, column toggle or click; they stay highlightable and readable. Filed straight to todo.
+
+---
+
 ## 2026-11-10 18:20 -- Work session ended
 
 **Type:** Work / Session end

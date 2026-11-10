@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 1
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 63
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **infrastructure-t4v8n** — Terminal board done cards cannot be selected and show no checkbox (feature) — `todo/infrastructure-t4v8n-terminal-board-done-cards-are-not-selectable.md`
 <!-- todo-list:end -->
 
 ### Doing
