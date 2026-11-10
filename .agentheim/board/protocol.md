@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 14:54 -- Modeling / Promoted: infrastructure-k7w2r - The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles
+
+**Type:** Modeling / Promote
+**BC:** infrastructure
+**From → To:** backlog → todo
+
+---
+
 ## 2026-11-10 14:09 -- Work session ended
 
 **Type:** Work / Session end
