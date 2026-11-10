@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:48 -- Task verified and completed: agentic-workflow-mdzxh - The modeling skill accepts several task ids for refine, promote and dismiss, handled together in one session
+
+**Type:** Work / Task completion
+**Task:** agentic-workflow-mdzxh - The modeling skill accepts several task ids for refine, promote and dismiss, handled together in one session
+**Summary:** modeling multi-id grammar for refine, promote and dismiss (ADR-0087)
+**Duration:** 14m
+**Verification:** PASS (iteration 1)
+**Files changed:** 3
+**Tests added:** 8
+**ADRs written:** ADR-0087
+
+---
+
 ## 2026-11-10 13:46 -- Batch started: [infrastructure-c6q8x]
 
 **Type:** Work / Batch start
