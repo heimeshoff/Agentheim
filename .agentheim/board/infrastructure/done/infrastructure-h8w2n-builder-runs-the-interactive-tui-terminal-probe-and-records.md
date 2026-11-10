@@ -1,7 +1,7 @@
 ---
 id: infrastructure-h8w2n
 title: Builder runs the interactive TUI terminal probe and records verdicts
-status: doing
+status: done
 type: chore
 context: infrastructure
 created: 2026-11-10
@@ -166,3 +166,9 @@ Derived yes/no:
 - SGR wheel reports: **yes**, from the builder's answer on 2026-11-10: both wheel-up and wheel-down echoed in stage 2. Only the JSON line was lost in the paste.
 - resize reaches the child: **yes** (68 events)
 - OSC 52 reaches the clipboard: **yes**
+
+## Outcome
+
+Step 2 done from the builder's recorded Findings (the worker never ran the probe). ADR-0086 gets a 2026-11-10 amendment (reported as `ADR_AMENDMENT`) with yes/no per environment for SGR click, SGR wheel, real-keyboard raw keys, real-window resize and OSC 52. Mouse is not a blanket `no` anywhere, so no keyboard-only fallback is needed; the one gap is right-click inside Herdr (Herdr's own context menu consumes it), mitigated by "no right-click-only action" and reported as follow-up infrastructure-k3r7q, which narrows infrastructure-d060v. `scripts/spikes/tui-terminal-probe.mjs` is deleted (and the now-empty `scripts/spikes/`); grep finds no reference outside `.agentheim/`. `node --test lib/test/*.test.mjs`: 886 pass, 0 fail.
+
+Provenance flags carried into the amendment: Herdr wheel verdict comes from the builder's answer (wheel-up and wheel-down echoed), not the JSON (that line was lost in the paste); Enter/Esc/Tab were not pressed in run B and rest on mg284's injected-key test.

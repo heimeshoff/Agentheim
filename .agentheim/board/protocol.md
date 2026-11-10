@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:34 -- Task verified and completed: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
+
+**Type:** Work / Task completion
+**Task:** infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
+**Summary:** record probe verdicts as an ADR-0086 amendment and delete the TUI terminal probe
+**Duration:** 3m50s
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none (ADR-0086 amended)
+
+---
+
 ## 2026-11-10 17:31 -- Batch started: [infrastructure-h8w2n]
 
 **Type:** Work / Batch start

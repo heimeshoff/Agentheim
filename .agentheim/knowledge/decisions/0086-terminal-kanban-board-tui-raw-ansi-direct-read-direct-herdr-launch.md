@@ -4,7 +4,7 @@ title: Terminal kanban board (TUI) — raw ANSI on Node stdlib, direct tree read
 scope: infrastructure
 status: accepted
 date: 2026-11-10
-related_tasks: [infrastructure-mg284, agentic-workflow-vfdhc, infrastructure-zvzed, agentic-workflow-mdzxh, infrastructure-rch2v, infrastructure-d060v, infrastructure-c6q8x, infrastructure-mqbhr, infrastructure-fq5hh, infrastructure-zxv5y, infrastructure-m70rr, infrastructure-a79w7]
+related_tasks: [infrastructure-mg284, agentic-workflow-vfdhc, infrastructure-zvzed, agentic-workflow-mdzxh, infrastructure-rch2v, infrastructure-d060v, infrastructure-c6q8x, infrastructure-mqbhr, infrastructure-fq5hh, infrastructure-zxv5y, infrastructure-m70rr, infrastructure-a79w7, infrastructure-h8w2n]
 related_adrs: [2, 3, 6, 17, 22, 70, 71, 79, 82]
 ---
 
@@ -130,3 +130,29 @@ The terminal/Herdr spike (partial run: the non-interactive probes were observed 
 - **Raw keys (part of unknown 1).** Confirmed in a Herdr pane for keys injected via `pane send-keys` (CSI-form arrows, CR Enter, lone ESC); real-keyboard timing and the plain Windows Terminal half are PENDING the builder's probe run.
 - **OSC 52 (unknown 2, clipboard half).** Confirmed end to end: a Herdr pane process's OSC 52 write reached the Windows clipboard (read back with `Get-Clipboard`). It stays the ladder's universal last resort (host-terminal dependent); PowerShell `Set-Clipboard` stays first on win32.
 - **Still open.** SGR mouse reporting (1000/1006) under ConPTY, outside and inside a Herdr pane (unknowns 1 and 2, mouse half), tracked by infrastructure-h8w2n.
+
+## Amendment (2026-11-10, infrastructure-h8w2n)
+
+The builder ran the interactive terminal probe on Windows 11 in two environments: (A) plain Windows Terminal, (B) a Herdr pane. This closes the mouse halves of residual unknowns 1 and 2, and the real-keyboard / real-window halves left PENDING by the infrastructure-mg284 amendment. Verdicts, per environment:
+
+| Capability | A: plain Windows Terminal | B: Herdr pane |
+|---|---|---|
+| SGR left click (press/release) | yes | yes |
+| SGR right click | yes | **no** (Herdr's own context menu consumes it; it never reaches the pane) |
+| SGR wheel | yes | yes |
+| Real-keyboard raw keys | yes | yes (arrows, space, letters observed) |
+| Real-window resize reaches the child | yes (89 events) | yes (68 events) |
+| OSC 52 reaches the clipboard | yes | yes |
+
+Provenance, stated honestly:
+- Run A observed `a`, CR Enter, lone ESC, Tab and CSI arrows (`\x1b[A/B/C/D`), plus left and right press/release and wheel-up.
+- Run B's raw-key observation covers arrows, space and letters only. Enter, Esc and Tab were not pressed in run B; they rest on infrastructure-mg284's injected-key test in a Herdr pane (CR Enter and lone ESC confirmed).
+- Run B's wheel verdict is **builder-confirmed, not from the JSON**: the `mouse_wheel` line was lost in the paste, and the builder reported that both wheel-up and wheel-down echoed in the probe's mouse stage.
+- Run A's VERDICT JSON had its closing brace repaired and run B's had a stray prompt line removed; every other field is as pasted. The builder did not fill the yes/no template; the verdicts above are read from the JSON.
+
+Consequences for the decision:
+- **Unknowns 1 and 2 are closed** for the mouse halves: SGR 1000/1006 reports (left click, wheel) and raw keys arrive correctly under ConPTY both in Windows Terminal and inside a Herdr pane, and Herdr passes mouse and OSC 52 through to a pane process (right-click excepted). Mouse is removed from the "Still open" list of the infrastructure-mg284 amendment; nothing about mouse remains open.
+- **No blanket `no` anywhere, so no keyboard-only fallback is required.** Mouse reporting (`?1000h ?1006h`) may be switched on in both environments; it is still switched off on every exit path.
+- **Mitigation for the one gap (right-click inside Herdr).** No action may be reachable only by right-click: any right-click affordance needs a keyboard or left-click equivalent, and right-click events are ignored without error where they do arrive. Follow-up infrastructure-k3r7q narrows infrastructure-d060v accordingly.
+- Keyboard stays the primary input (ADR-0086 unchanged); mouse remains an additive convenience.
+- The probe script `scripts/spikes/tui-terminal-probe.mjs` has served its purpose and is deleted.

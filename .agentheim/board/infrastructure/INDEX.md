@@ -10,10 +10,10 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 4
+- **Backlog:** 5
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 59
+- **Doing:** 0
+- **Done:** 60
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `doing/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `done/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`
 - **infrastructure-p9d4m** — Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with > (feature) — `done/infrastructure-p9d4m-terminal-board-cards-show-a-or-checkbox-drop-the-cursor-chev.md`
 - **infrastructure-k7w2r** — The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles (feature) — `done/infrastructure-k7w2r-the-terminal-board-shows-h-for-help-with-a-line-by-line-help.md`
 - **infrastructure-m70rr** — A capture prompt line on the terminal board launches a modeling session from typed text (feature) — `done/infrastructure-m70rr-tui-capture-prompt-line.md`
@@ -59,6 +59,7 @@ research touching this BC, and concept synthesis pages.
 
 ### Backlog
 <!-- backlog-list:start -->
+- **infrastructure-k3r7q** — Narrow infrastructure-d060v - no right-click-only mouse action (Herdr keeps right-click) (chore) — `backlog/infrastructure-k3r7q-narrow-infrastructure-d060v-no-right-click-only-mouse-action.md`
 - **infrastructure-p4v7k** — TUI launch effect handles agent_not_ready and always passes --cwd; focus read from pane layout (chore) — `backlog/infrastructure-p4v7k-tui-launch-effect-handles-agent-not-ready-and-always-passes.md`
 - **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `backlog/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 - **infrastructure-d060v** — The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized (feature) — `backlog/infrastructure-d060v-tui-mouse-and-resize.md`
