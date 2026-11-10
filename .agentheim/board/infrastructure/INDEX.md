@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 1
-- **Todo:** 2
+- **Todo:** 3
 - **Doing:** 0
 - **Done:** 60
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **infrastructure-sbk04** — The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b (feature) — `todo/infrastructure-sbk04-tui-tabbed-one-column-layout.md`
 - **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `todo/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 - **infrastructure-d060v** — The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized (feature) — `todo/infrastructure-d060v-tui-mouse-and-resize.md`
 <!-- todo-list:end -->

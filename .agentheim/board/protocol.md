@@ -5,6 +5,24 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:49 -- Modeling / Refined: infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
+
+**Type:** Modeling / Refine
+**BC:** infrastructure
+**Status after:** todo
+**Summary:** Retargeted to the tabbed one-column layout of infrastructure-sbk04 and made it depend on it. The wheel now scrolls the active tab, and clicks on tabs and action-bar buttons were added as criteria.
+
+---
+
+## 2026-11-10 17:49 -- Modeling / Captured: infrastructure-sbk04 - The terminal board shows its columns as tabs and one full-width column of one-row cards, grouped by BC, with a BC filter on b
+
+**Type:** Modeling / Capture
+**BC:** infrastructure
+**Filed to:** todo
+**Summary:** Builder mock-up for the terminal board: a tab bar of columns with counts, one full-width column of one-row cards (id, type, title) grouped by BC, a dependency count and needs-footer, a context-sensitive action bar, and a BC filter on b. infrastructure-d060v now depends on it.
+
+---
+
 ## 2026-11-10 17:44 -- Modeling / Promoted: infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
 
 **Type:** Modeling / Promote
