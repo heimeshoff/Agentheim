@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 15:45 -- Modeling / Refined: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
+
+**Type:** Modeling / Refine
+**BC:** infrastructure
+**Status after:** backlog
+**Summary:** Split into a builder observation step (run the probe in Windows Terminal and in a Herdr pane, paste both VERDICT blocks under a new ## Findings section) and a mechanical worker step (amend ADR-0086, give the mitigation if mouse fails, delete the probe). Acceptance criteria sharpened to checkable ones. Readiness gate: stays in backlog until the Findings are pasted. Added the missing depends_on edge infrastructure-d060v -> infrastructure-h8w2n (h8w2n already listed d060v in blocks).
+
+---
+
 ## 2026-11-10 15:32 -- Work session ended
 
 **Type:** Work / Session end

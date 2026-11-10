@@ -6,7 +6,7 @@ type: feature
 context: infrastructure
 created: 2026-11-10
 completed:
-depends_on: [infrastructure-rch2v, infrastructure-mg284]
+depends_on: [infrastructure-rch2v, infrastructure-mg284, infrastructure-h8w2n]
 blocks: []
 tags: [tui, mouse, resize]
 related_adrs: [0086]
