@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 15:25 -- Modeling / Promoted: infrastructure-p9d4m - Terminal board cards show a [ ] or [*] checkbox, drop the cursor chevron, and mark a task depending on the highlighted one with >
+
+**Type:** Modeling / Promote
+**BC:** infrastructure
+**From → To:** backlog → todo
+
+---
+
 ## 2026-11-10 15:04 -- Work session ended
 
 **Type:** Work / Session end
