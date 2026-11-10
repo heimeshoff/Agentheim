@@ -3,6 +3,8 @@
 import { COLUMN_ORDER, columnLines } from './model.mjs';
 import { bodyHeight, workCounts } from './reducer.mjs';
 import { paint } from './palette.mjs';
+import { dependencyCues, LEGEND } from './dependencies.mjs';
+import { selectedTicket } from './reducer.mjs';
 
 function fit(text, width) {
   const s = String(text).replace(/[\r\n\t]/g, ' ');
@@ -24,13 +26,15 @@ export function render(state, { cols, rows, color = true } = {}) {
 
   const base = Math.floor(cols / 4);
   const widths = COLUMN_ORDER.map((_, i) => (i === 3 ? cols - base * 3 : base));
+  const cues = dependencyCues(COLUMN_ORDER.flatMap((c) => state.cols[c]), selectedTicket(st));
   const lineSets = COLUMN_ORDER.map((c) => columnLines(state.cols[c]));
 
   out.push(
     COLUMN_ORDER.map((c, i) => {
       const scroll = state.scroll[c] || 0;
       const more = (scroll > 0 ? '^' : '') + (scroll + h < lineSets[i].length ? 'v' : '');
-      const label = ` ${c.toUpperCase()} ${state.cols[c].length}${more ? ' ' + more : ''}`;
+      const hidden = lineSets[i].filter((l, n) => l.kind === 'card' && cues.related.has(l.ticket.id) && (n < scroll || n >= scroll + h)).length;
+      const label = ` ${c.toUpperCase()} ${state.cols[c].length}${more ? ' ' + more : ''}${hidden ? ' +' + hidden : ''}`;
       const cell = fit(label, widths[i]);
       return paint(cell, i === state.col ? [c, 'title', 'select'] : [c, 'title'], color);
     }).join('')
@@ -50,7 +54,7 @@ export function render(state, { cols, rows, color = true } = {}) {
         return;
       }
       const selected = i === state.col && line.idx === state.rows[c];
-      const cell = fit(`${selected ? '>' : ' '}${state.selection.includes(line.ticket.id) ? '*' : ' '}${line.ticket.title || line.ticket.id}`, w);
+      const cell = fit(`${selected ? '>' : ' '}${state.selection.includes(line.ticket.id) ? '*' : ' '}${line.ticket.title || line.ticket.id}`, w - 1) + cues.cueFor(line.ticket);
       row += selected ? paint(cell, 'select', color) : cell;
     });
     out.push(row);
@@ -59,6 +63,7 @@ export function render(state, { cols, rows, color = true } = {}) {
   let foot = ' move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  q quit';
   if (state.message) foot = ` ${state.message}`;
   else if (state.selection.length) foot = ` ${state.selection.length} selected  ${workCounts(state).hint}  r/p/x: highlighted card`;
+  out.push(paint(fit(LEGEND, cols), 'dim', color));
   out.push(paint(fit(foot, cols), 'dim', color));
   while (out.length < rows) out.push(' '.repeat(cols));
   return out.slice(0, rows);

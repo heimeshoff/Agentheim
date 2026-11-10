@@ -28,7 +28,7 @@ export function workCounts(state) {
 
 /** Rows available to a column body: total minus title, column header, footer. */
 export function bodyHeight(state) {
-  return Math.max(1, state.size.rows - 3);
+  return Math.max(1, state.size.rows - 4);
 }
 
 function selectedLine(lines, row) {

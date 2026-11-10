@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:57 -- Task verified and completed: infrastructure-a79w7 - The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it
+
+**Type:** Work / Task completion
+**Task:** infrastructure-a79w7 - The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it
+**Summary:** terminal board dependency cues — blocked marker, blockers/dependents of the highlighted card, legend
+**Duration:** 4m
+**Verification:** PASS (iteration 1)
+**Files changed:** 7
+**Tests added:** 6
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 13:52 -- Batch started: [infrastructure-fq5hh, infrastructure-zxv5y, infrastructure-a79w7]
 
 **Type:** Work / Batch start
