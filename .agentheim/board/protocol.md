@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 18:11 -- Batch started: [infrastructure-mqbhr, infrastructure-d060v]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time, infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
+**Parallel:** yes (2 workers — both edit dashboard/tui/shell.mjs; additive, merge-ordered mqbhr then d060v)
+
+---
+
 ## 2026-11-10 18:02 -- Work session ended
 
 **Type:** Work / Session end
