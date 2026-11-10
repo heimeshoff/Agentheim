@@ -159,8 +159,8 @@ function reduceKey(state, key) {
 function reduceAction(state, action) {
   const hl = selectedTicket(state);
   // work acts on the selection (or the highlighted card when nothing is selected);
-  // refine/promote/dismiss act on the highlighted card only: exactly one id.
-  const ids = action === 'work' && state.selection.length ? state.selection : hl ? [hl.id] : [];
+  // refine/promote/dismiss do the same and emit ONE multi-id command (ADR-0087).
+  const ids = state.selection.length ? state.selection : hl ? [hl.id] : [];
   if (ids.length === 0) return { state: { ...state, message: `${action}: nothing to act on` }, effects: [] };
   const { eligible, ineligible } = eligibleFor(action, ids, allTickets(state));
   if (eligible.length === 0) {
@@ -168,8 +168,8 @@ function reduceAction(state, action) {
     return { state: { ...state, message: `${action}: ${why}` }, effects: [] };
   }
   const command = COMMANDS[action](eligible);
-  const selection = action === 'work' ? state.selection.filter((id) => !eligible.includes(id)) : state.selection;
-  const note = ineligible.length ? ` (${ineligible.length} not ready, still selected)` : '';
+  const selection = state.selection.filter((id) => !eligible.includes(id));
+  const note = ineligible.length ? ` (${ineligible.length} not eligible, still selected)` : '';
   return {
     state: { ...state, selection, message: `${action}: launching ${eligible.length}${note}` },
     effects: [{ type: 'launch', action, ids: eligible, command }],

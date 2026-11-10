@@ -129,17 +129,12 @@ test('nothing selected: work applies to the highlighted card', () => {
   assert.equal(effects[0].command, '/agentheim:work t-1');
 });
 
-test('refine, promote and dismiss carry exactly one id even with several selected', () => {
+test('refine, promote and dismiss with nothing selected act on the highlighted card (multi-id coverage: tui-multi-id-modeling.test.mjs)', () => {
   const s0 = initialState({ tree: tree(), cols: 120, rows: 30 });
-  const many = press(s0, 'space', 'right', 'column').state; // b-1 + 4 todo selected
-  const refine = reduce(press(many, 'left').state, key('refine'));
-  assert.deepEqual(refine.effects.map((e) => [e.action, e.ids, e.command]),
-    [['refine', ['b-1'], '/agentheim:modeling refine b-1']]);
-  const promote = reduce(press(many, 'left').state, key('promote'));
-  assert.deepEqual(promote.effects.map((e) => [e.ids, e.command]), [[['b-1'], '/agentheim:modeling promote b-1']]);
-  const dismiss = reduce(many, key('dismiss')); // highlighted = t-1 in todo
+  const refine = reduce(s0, key('refine'));
+  assert.deepEqual(refine.effects.map((e) => [e.action, e.ids, e.command]), [['refine', ['b-1'], '/agentheim:modeling refine b-1']]);
+  const dismiss = reduce(press(s0, 'right').state, key('dismiss'));
   assert.deepEqual(dismiss.effects.map((e) => [e.ids, e.command]), [[['t-1'], '/agentheim:modeling dismiss t-1']]);
-  // an ineligible highlighted card (a done card) emits nothing
   const onDone = press(s0, 'right', 'right', 'right');
   assert.deepEqual(reduce(onDone.state, key('refine')).effects, []);
 });

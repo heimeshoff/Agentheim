@@ -3,6 +3,7 @@
 import { COLUMN_ORDER, columnLines } from './model.mjs';
 import { bodyHeight, workCounts } from './reducer.mjs';
 import { paint } from './palette.mjs';
+import { verbCountsHint } from './modeling-actions.mjs';
 import { dependencyCues, LEGEND } from './dependencies.mjs';
 import { selectedTicket } from './reducer.mjs';
 
@@ -62,7 +63,7 @@ export function render(state, { cols, rows, color = true } = {}) {
 
   let foot = ' move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  q quit';
   if (state.message) foot = ` ${state.message}`;
-  else if (state.selection.length) foot = ` ${state.selection.length} selected  ${workCounts(state).hint}  r/p/x: highlighted card`;
+  else if (state.selection.length) foot = ` ${state.selection.length} selected  ${verbCountsHint(state)}`;
   out.push(paint(fit(LEGEND, cols), 'dim', color));
   out.push(paint(fit(foot, cols), 'dim', color));
   while (out.length < rows) out.push(' '.repeat(cols));

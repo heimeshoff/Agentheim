@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 14:01 -- Task verified and completed: infrastructure-fq5hh - Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session
+
+**Type:** Work / Task completion
+**Task:** infrastructure-fq5hh - Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session
+**Summary:** terminal board refine, promote and dismiss act on the whole eligible selection
+**Duration:** 25m
+**Verification:** PASS (iteration 1, post-conflict re-verify)
+**Files changed:** 5
+**Tests added:** 5
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 13:57 -- Task verified and completed: infrastructure-a79w7 - The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it
 
 **Type:** Work / Task completion
