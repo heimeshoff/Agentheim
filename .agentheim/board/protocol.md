@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:31 -- Batch started: [infrastructure-h8w2n]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
+**Parallel:** no (1 worker — only ready task)
+
+---
+
 ## 2026-11-10 16:06 -- Modeling / Promoted: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
 
 **Type:** Modeling / Promote

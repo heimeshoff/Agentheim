@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 4
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 59
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `todo/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `doing/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

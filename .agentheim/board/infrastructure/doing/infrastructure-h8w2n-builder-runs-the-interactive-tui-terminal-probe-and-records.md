@@ -1,7 +1,7 @@
 ---
 id: infrastructure-h8w2n
 title: Builder runs the interactive TUI terminal probe and records verdicts
-status: todo
+status: doing
 type: chore
 context: infrastructure
 created: 2026-11-10
