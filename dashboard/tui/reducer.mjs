@@ -10,7 +10,7 @@ import { COLUMN_ORDER, columnsFromTree } from './model.mjs';
 import { layoutColumn, cardSpan } from './layout.mjs';
 import { eligibleFor } from '../app/selection-actions.js';
 import { readerMaxScroll, readerHeight } from './reader.mjs';
-import { reduceInput, emptyInput } from './capture.mjs';
+import { reduceInput, emptyInput, inputRows } from './capture.mjs';
 import { workCommandFor, refineCommandFor, promoteCommandFor, dismissCommandFor } from '../app/modeling-command.js';
 
 const COMMANDS = {
@@ -32,9 +32,16 @@ export function workCounts(state) {
 /** Fixed chrome rows: title, tab bar, rule, dependency line, footer. */
 export const CHROME_ROWS = 5;
 
+/** Footer rows: 1, or more while the capture input is open and its wrapped prompt needs them (capped so >=1 body row stays). */
+export function footerRowCount(state) {
+  if (!state.input) return 1;
+  const { rows, cols } = state.size;
+  return inputRows(state.input, cols, Math.max(1, rows - CHROME_ROWS)).length;
+}
+
 /** Rows available to the active tab's body: total minus the fixed chrome. */
 export function bodyHeight(state) {
-  return Math.max(1, state.size.rows - CHROME_ROWS);
+  return Math.max(1, state.size.rows - CHROME_ROWS - (footerRowCount(state) - 1));
 }
 
 /** Sorted BC names across every tab (unfiltered) - the filter's cycle order. */
@@ -125,6 +132,13 @@ function applyTree(state, tree) {
 }
 
 export function reduce(state, event) {
+  const r = reduceEvent(state, event);
+  // the footer grows/shrinks with the capture input: keep the highlighted card in view
+  if (!!state.input !== !!r.state.input || r.state.input) return { ...r, state: ensureAll(r.state) };
+  return r;
+}
+
+function reduceEvent(state, event) {
   switch (event.type) {
     case 'tree':
       return { state: applyTree(state, event.tree), effects: [] };

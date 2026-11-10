@@ -2,6 +2,7 @@
 // input whose Enter emits ONE `/agentheim:modeling <text>` launch effect through
 // the web board's own builder, so the command text is identical on both boards.
 import { modelingCommandFor } from '../app/modeling-command.js';
+import { cellWidth, fitCells } from './layout.mjs';
 
 export const emptyInput = () => ({ text: '', cursor: 0 });
 
@@ -37,6 +38,37 @@ export function reduceInput(state, ev) {
 /** The footer line shown while the input is open (caret drawn as `|`). */
 export function inputLine(input) {
   return ` capture> ${input.text.slice(0, input.cursor)}|${input.text.slice(input.cursor)}   (enter send, esc cancel)`;
+}
+
+const HINT = '   (enter send, esc cancel)';
+
+/**
+ * The footer rows while the input is open, wrapped to `cols` cells (display only: the
+ * text itself is never altered). The caret row is always included; when more rows are
+ * needed than `maxRows`, the window of `maxRows` rows ending at/around the caret is shown.
+ * Every row is exactly `cols` cells wide.
+ */
+export function inputRows(input, cols, maxRows = Infinity) {
+  const full = ` capture> ${input.text.slice(0, input.cursor)}|${input.text.slice(input.cursor)}`;
+  const rows = [];
+  let cur = '';
+  let w = 0;
+  let caretRow = 0;
+  let seen = 0; // characters consumed, to locate the caret
+  const caretAt = ` capture> ${input.text.slice(0, input.cursor)}`.length;
+  for (const ch of full) {
+    const cw = Math.max(1, cellWidth(ch));
+    if (w + cw > cols && cur) { rows.push(cur); cur = ''; w = 0; }
+    if (seen === caretAt) caretRow = rows.length;
+    cur += ch; w += cw; seen += ch.length;
+  }
+  rows.push(cur);
+  if (w + cellWidth(HINT) <= cols) rows[rows.length - 1] = cur + HINT;
+  const cap = Math.max(1, Math.min(maxRows, rows.length));
+  let start = Math.max(0, rows.length - cap);
+  if (caretRow < start) start = caretRow;
+  if (caretRow >= start + cap) start = caretRow - cap + 1;
+  return rows.slice(start, start + cap).map((r) => fitCells(r, cols));
 }
 
 const SEQ = {

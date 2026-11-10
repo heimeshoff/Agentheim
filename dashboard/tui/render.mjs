@@ -6,11 +6,11 @@
 import { COLUMN_ORDER } from './model.mjs';
 import { layoutColumn, columnMetrics, cardText, fitCells, cellWidth, truncateCells } from './layout.mjs';
 import { helpBox } from './help.mjs';
-import { bodyHeight, selectedTicket, visibleTickets } from './reducer.mjs';
+import { CHROME_ROWS, bodyHeight, selectedTicket, visibleTickets } from './reducer.mjs';
 import { paint } from './palette.mjs';
 import { renderReader } from './reader-render.mjs';
 import { verbCountsHint } from './modeling-actions.mjs';
-import { inputLine } from './capture.mjs';
+import { inputRows } from './capture.mjs';
 import { dependencyCues, needsText } from './dependencies.mjs';
 import { eligibleFor } from '../app/selection-actions.js';
 
@@ -149,11 +149,13 @@ export function render(state, { cols, rows, color = true } = {}) {
 
   // footer: input / status / selection line take over; otherwise the action bar
   let foot;
-  if (state.input) foot = inputLine(state.input);
-  else if (state.message) foot = ` ${state.message}`;
+  if (state.input) {
+    for (const r of inputRows(state.input, cols, Math.max(1, rows - CHROME_ROWS))) out.push(paint(r, 'dim', color));
+    foot = null;
+  } else if (state.message) foot = ` ${state.message}`;
   else if (state.selection.length) foot = ` ${state.selection.length} selected  ${verbCountsHint(state)}`;
   else foot = actionBarLine(st, cols);
-  out.push(paint(fitCells(foot, cols), 'dim', color));
+  if (foot != null) out.push(paint(fitCells(foot, cols), 'dim', color));
 
   while (out.length < rows) out.push(' '.repeat(cols));
   const screen = out.slice(0, rows);

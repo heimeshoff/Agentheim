@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 64
+- **Doing:** 0
+- **Done:** 65
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-epa4a** — The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing (feature) — `doing/infrastructure-epa4a-tui-capture-line-wraps.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-epa4a** — The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing (feature) — `done/infrastructure-epa4a-tui-capture-line-wraps.md`
 - **infrastructure-t4v8n** — Terminal board done cards cannot be selected and show no checkbox (feature) — `done/infrastructure-t4v8n-terminal-board-done-cards-are-not-selectable.md`
 - **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `done/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 - **infrastructure-d060v** — The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized (feature) — `done/infrastructure-d060v-tui-mouse-and-resize.md`

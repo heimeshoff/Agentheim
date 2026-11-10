@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 21:37 -- Task verified and completed: infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
+
+**Type:** Work / Task completion
+**Task:** infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
+**Summary:** terminal board capture line wraps onto further footer rows for long prompts
+**Duration:** 10m
+**Verification:** PASS (iteration 2)
+**Files changed:** 4
+**Tests added:** 7
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 21:36 -- Task verified and completed: infrastructure-t4v8n - Terminal board done cards cannot be selected and show no checkbox
 
 **Type:** Work / Task completion
