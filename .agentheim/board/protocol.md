@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 14:05 -- Batch started: [infrastructure-m70rr]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-m70rr - A capture prompt line on the terminal board launches a modeling session from typed text
+**Parallel:** no (1 worker — the only ready task left; dispatched after the three dashboard/tui/ siblings landed, so it starts from a stable base)
+
+---
+
 ## 2026-11-10 14:04 -- Task verified and completed: infrastructure-zxv5y - The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable
 
 **Type:** Work / Task completion

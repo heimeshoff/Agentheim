@@ -1,7 +1,7 @@
 ---
 id: infrastructure-m70rr
 title: A capture prompt line on the terminal board launches a modeling session from typed text
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10

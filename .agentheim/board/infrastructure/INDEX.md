@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 5
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 56
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **infrastructure-m70rr** — A capture prompt line on the terminal board launches a modeling session from typed text (feature) — `todo/infrastructure-m70rr-tui-capture-prompt-line.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **infrastructure-m70rr** — A capture prompt line on the terminal board launches a modeling session from typed text (feature) — `doing/infrastructure-m70rr-tui-capture-prompt-line.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
