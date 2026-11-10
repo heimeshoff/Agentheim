@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:40 -- Task verified and completed: agentic-workflow-vfdhc - Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5
+
+**Type:** Work / Task completion
+**Task:** agentic-workflow-vfdhc - Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5
+**Summary:** command builders accept an id array; pure selection-eligibility module
+**Duration:** 7m
+**Verification:** PASS (iteration 1)
+**Files changed:** 3
+**Tests added:** 5
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 13:40 -- Task verified and completed: infrastructure-zvzed - Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server
 
 **Type:** Work / Task completion

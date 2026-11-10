@@ -107,6 +107,11 @@ export const WHATS_NEXT_COMMAND = '/agentheim:whats-next';
  * never produce a doubled space.
  */
 function safeId(id) {
+  if (Array.isArray(id)) {
+    // Multi-id (terminal board selection): trim each, drop non-ids, join with one
+    // space. A single string keeps the byte-identical path below.
+    return id.map((x) => (typeof x === 'string' ? x.trim() : '')).filter(Boolean).join(' ');
+  }
   return typeof id === 'string' ? id.trim() : '';
 }
 
@@ -209,7 +214,7 @@ export function plainCommandFor(prompt) {
  * degrade contract as every other per-card builder: a missing/blank/non-string id
  * degrades to the bare `WORK_COMMAND`, so the topbar's unscoped "whole ready set"
  * launch and this scoped one can never collide on payload shape.
- * @param {string} [id] — the card's ticket id.
+ * @param {string|string[]} [id] — the card's ticket id.
  * @returns {string} `"/agentheim:work <id>"` for a real id (one separating
  *   space, trimmed ends — no doubled space for a padded id), else the bare
  *   `WORK_COMMAND`. Pure: no DOM, no I/O, never throws.
@@ -222,7 +227,7 @@ export function workCommandFor(id) {
 /**
  * Build the per-card REFINE command — what the backlog card's Refine launch
  * button seeds (aw-022). Refine runs the full Socratic refinement of the ticket.
- * @param {string} [id] — the card's ticket id.
+ * @param {string|string[]} [id] — the card's ticket id.
  * @returns {string} `"/agentheim:modeling refine <id>"` for a real id, else the
  *   bare verb command `"/agentheim:modeling refine"` (the skill then asks for a
  *   target rather than the board guessing). Pure: no DOM, no I/O, never throws.
@@ -237,7 +242,7 @@ export function refineCommandFor(id) {
  * Build the per-card PROMOTE command — what the backlog card's Promote launch
  * button seeds (aw-022). Promote runs the readiness check + the backlog → todo
  * move (so it only ever appears on backlog cards).
- * @param {string} [id] — the card's ticket id.
+ * @param {string|string[]} [id] — the card's ticket id.
  * @returns {string} `"/agentheim:modeling promote <id>"` for a real id, else the
  *   bare verb command `"/agentheim:modeling promote"`. Pure: no DOM, no I/O,
  *   never throws.
@@ -257,7 +262,7 @@ export function promoteCommandFor(id) {
  * read-only over disk, ADR-0017 — it does not compute the cascade itself).
  * Mirrors refineCommandFor / promoteCommandFor exactly (shared safeId helper,
  * same explicit-verb + degrade-on-empty contract).
- * @param {string} [id] — the card's ticket id.
+ * @param {string|string[]} [id] — the card's ticket id.
  * @returns {string} `"/agentheim:modeling dismiss <id>"` for a real id, else the
  *   bare verb command `"/agentheim:modeling dismiss"`. Pure: no DOM, no I/O,
  *   never throws.

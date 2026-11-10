@@ -1,7 +1,7 @@
 ---
 id: agentic-workflow-vfdhc
 title: Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5
-status: doing
+status: done
 type: refactor
 context: agentic-workflow
 created: 2026-11-10
@@ -40,3 +40,9 @@ must have one source shared with the web board, not a second copy in the termina
 eligibleFor/isReady is a second expression of ADR-0038's readiness rule; the pinning test is the
 enforcement that keeps them from drifting. Do not rebuild `dashboard/dist/` in the worktree.
 Do not co-batch with the multi-select slice or the multi-id modeling actions slice (same file).
+
+## Outcome
+
+`safeId` in `dashboard/app/modeling-command.js` now also accepts an array (each id trimmed, non-ids dropped, joined by one space), so `workCommandFor`, `refineCommandFor`, `promoteCommandFor` and `dismissCommandFor` emit e.g. `/agentheim:work a b`; the single-string path is untouched. New pure module `dashboard/app/selection-actions.js` exports `isReady(ticket, byId)` (todo + every dependsOn resolves to a done ticket; a dangling id is unmet) and `eligibleFor(action, selection, tickets)` returning `{eligible, ineligible, hint}` (refine/promote: backlog; work: isReady; dismiss: backlog or todo). `dashboard/test/selection-actions.test.mjs` covers byte-identical single-string output, array output, the "promote 3 of 5" case, per-action rules, a pinning test that runs `applyTaskMove` backlog->todo from `lib/task-lifecycle.mjs` over a fixture set (incl. dangling depends_on) and asserts it agrees with isReady, and a no-node:/no-DOM source check.
+
+Note for the conductor: `dashboard/dist/` was not rebuilt (per instructions). Because modeling-command.js is bundled, the dashboard suite's single failure is the "committed dashboard/dist/ matches current declared sources" staleness guard; all other 1110 dashboard tests and all 870 lib tests pass. The dist must be regenerated at integration.
