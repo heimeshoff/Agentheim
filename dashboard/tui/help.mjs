@@ -27,7 +27,7 @@ export const MARK_ITEMS = [
   '+n - n related tasks are scrolled out of view (shown on the active tab)',
   `${CHAIN} n - this task depends on n others (right edge of the row)`,
   'The rule above the bottom line lists what the highlighted task needs',
-  '[ ] - every card has a checkbox; [*] means the card is selected',
+  '[ ] - a card has a checkbox; [*] means it is selected. Done cards have no checkbox and cannot be selected',
   'The highlighted card is shown in reverse video (light block), no marker',
 ];
 

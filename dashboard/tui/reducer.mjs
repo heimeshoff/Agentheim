@@ -111,7 +111,8 @@ function applyTree(state, tree) {
   const bc = state.bc != null && names.has(state.bc) ? state.bc : null; // a vanished BC drops the filter
   const re = reanchor(state, cols, bc);
   const rows = re.rows;
-  const present = new Set(COLUMN_ORDER.flatMap((c) => cols[c].map((t) => t.id)));
+  // done cards cannot be selected: a selected task that became done drops out too
+  const present = new Set(COLUMN_ORDER.filter((c) => c !== 'done').flatMap((c) => cols[c].map((t) => t.id)));
   return ensureAll({
     ...state,
     selection: state.selection.filter((id) => present.has(id)),
@@ -192,12 +193,13 @@ function reduceKey(state, key) {
     }
     case 'space': {
       const t = selectedTicket(state);
-      if (!t) return { state, effects: [] };
+      if (!t || name === 'done') return { state, effects: [] }; // done cards are not selectable
       const on = state.selection.includes(t.id);
       const selection = on ? state.selection.filter((id) => id !== t.id) : [...state.selection, t.id];
       return { state: { ...state, selection }, effects: [] };
     }
     case 'column': {
+      if (name === 'done') return { state, effects: [] }; // done cards are not selectable
       const ids = visibleTickets(state, name).map((t) => t.id);
       if (ids.length === 0) return { state, effects: [] };
       const all = ids.every((id) => state.selection.includes(id));

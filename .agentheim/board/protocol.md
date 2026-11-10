@@ -5,6 +5,41 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 21:36 -- Task verified and completed: infrastructure-t4v8n - Terminal board done cards cannot be selected and show no checkbox
+
+**Type:** Work / Task completion
+**Task:** infrastructure-t4v8n - Terminal board done cards cannot be selected and show no checkbox
+**Summary:** terminal board done cards cannot be selected and show no checkbox
+**Duration:** 7m
+**Verification:** PASS (iteration 2)
+**Files changed:** 6
+**Tests added:** 7
+**ADRs written:** none
+
+---
+
+## 2026-11-10 21:34 -- Verification failed: infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
+**Iteration:** 1 of 3
+**Reasons:** criterion 4 untested — no test asserts the highlighted card stays in view with the input open and after it closes (the ensureAll wrapper can be deleted without a test failing), criterion 3 untested at 2 footer rows — row width and screen height are only asserted at 1 and 3+ rows
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
+## 2026-11-10 21:33 -- Verification failed: infrastructure-t4v8n - Terminal board done cards cannot be selected and show no checkbox
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-t4v8n - Terminal board done cards cannot be selected and show no checkbox
+**Iteration:** 1 of 3
+**Reasons:** acceptance criterion 3 not covered — a click does toggle selection (mouse.mjs delegates a second click to the space key) but the diff has no reduceMouse test for a click on a done card (highlight moves, selection unchanged)
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-11-10 21:28 -- Batch started: [infrastructure-t4v8n, infrastructure-epa4a]
 
 **Type:** Work / Batch start

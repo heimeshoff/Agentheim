@@ -133,7 +133,7 @@ export function render(state, { cols, rows, color = true } = {}) {
     if (!line) { out.push(' '.repeat(cols)); continue; }
     if (line.kind === 'bc') { out.push(paint(fitCells(line.bc, cols), ['bc', 'title'], color)); continue; }
     const t = line.ticket;
-    const cell = cardText(t, { selected: state.selection.includes(t.id), cue: cues.cueFor(t) }, m, cols);
+    const cell = cardText(t, { selected: state.selection.includes(t.id), done: name === 'done', cue: cues.cueFor(t) }, m, cols);
     const kind = cues.kindOf(t);
     out.push(line.idx === state.rows[name] ? paint(cell, 'select', color) : kind ? paint(cell, kind, color) : cell);
   }

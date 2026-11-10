@@ -1,7 +1,7 @@
 ---
 id: infrastructure-t4v8n
 title: Terminal board done cards cannot be selected and show no checkbox
-status: doing
+status: done
 type: feature
 context: infrastructure
 created: 2026-11-10
@@ -51,3 +51,14 @@ refresh path that filters `selection` to ids still present). Row rendering: `das
 Update the infrastructure README terminal-board bullets via README_DELTA `replace` ops (copy each
 current bullet verbatim into `expected`, including any trailing marker): "Card layout (terminal
 board)" (every card starts with the checkbox) and "Board selection (terminal board)".
+
+## Verifier note (iteration 1)
+REASONS:
+- Check 1 (acceptance criteria coverage) fails on criterion 3: "If a mouse click toggles selection, a click on a done card does not select it; it still moves the highlight (test), or OUTCOME states that a click never toggles selection." A click does toggle selection: dashboard/tui/mouse.mjs sends a second click on the highlighted card to `reduce(..., key: 'space')`, and the OUTCOME says so itself. So the criterion needs a test. The diff has no mouse test: dashboard/test/tui-done-unselectable.test.mjs only drives keys and does not exercise `reduceMouse`, so it would not catch a later change to the click path. It also does not check that a click on a done card still moves the highlight.
+- No other check was reached. The other criteria map to tests in the diff; the README_DELTA `expected` strings for all three ops match the current README bullets verbatim.
+SUGGESTED_FIX: Add a test that calls `reduceMouse` (dashboard/tui/mouse.mjs) with SGR left-click reports on a done card on the done tab. Assert that the first click moves the highlight (`rows.done`) to that card and that a second click leaves `selection` unchanged. Then re-run `cd dashboard && node --test`.
+ITERATION_HINT: likely-fixable
+
+## Outcome
+
+Done cards are now unselectable on the terminal board. In dashboard/tui/reducer.mjs the space and column keys are no-ops on the done tab, and applyTree drops from the selection any id not present in a non-done column, so a selected task that becomes done leaves the selection on the next refresh. A mouse click toggles selection by delegating to the space key (mouse.mjs); a real reduceMouse test now clicks a done card on the done tab (first click moves the highlight, second click leaves the selection empty). layout.mjs cardText takes a done flag and renders three blank cells in place of the checkbox, so dependency mark, id, type and title keep their columns; render.mjs passes done for the done tab. help.mjs MARK_ITEMS now says done cards have no checkbox and cannot be selected (help-coverage test green). New tests: dashboard/test/tui-done-unselectable.test.mjs (7). Legitimately altered existing test: tui-board.test.mjs long-column scroll test (done tab) now expects no checkbox on the done row. No done-tab snapshot existed, so no snapshots regenerated. Dashboard suite: 1220 tests, 0 failing.

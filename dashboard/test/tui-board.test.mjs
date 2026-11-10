@@ -120,7 +120,7 @@ test('a long column scrolls to keep the highlight visible', () => {
   assert.ok(s.scroll.done > 0);
   const out = render(s, { cols: 80, rows: 12, color: false }).map(stripSgr).join('\n');
   assert.ok(out.includes(selectedTicket(s).title));
-  assert.ok(out.includes('[ ]  ' + selectedTicket(s).id));
+  assert.ok(out.includes('     ' + selectedTicket(s).id) && !out.includes('[ ]  ' + selectedTicket(s).id), 'done cards carry no checkbox');
   assert.ok(!out.includes('>  ' + selectedTicket(s).id), 'no cursor chevron');
   for (let i = 0; i < 60; i++) s = press(s, 'up');
   assert.equal(s.scroll.done, 0);

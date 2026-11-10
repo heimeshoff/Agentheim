@@ -107,11 +107,11 @@ export function columnMetrics(tickets, cols) {
 }
 
 /** One card's plain row (exactly `cols` cells): [ ]X id  type  title … ⛓ N */
-export function cardText(ticket, { selected, cue }, m, cols) {
+export function cardText(ticket, { selected, cue, done }, m, cols) {
   const deps = dependencyCount(ticket);
   const dep = m.depW ? ' ' + alignRight(deps > 0 ? `${CHAIN} ${deps}` : '', m.depW) : '';
   const row =
-    `[${selected ? '*' : ' '}]${cue} ` +
+    `${done ? '   ' : `[${selected ? '*' : ' '}]`}${cue} ` +
     fitCells(ticket.id || '', m.idW) + '  ' +
     fitCells(ticket.type || '', m.typeW) + '  ' +
     fitCells(ticket.title || ticket.id || '', m.titleW) +
