@@ -1,0 +1,26 @@
+Big heading
+====================
+
+A paragraph with bold, italic, inline
+code and a link (https://example.com/x)
+that wraps across the pane width nicely.
+
+Sub heading
+
+- first item
+- second item that is long enough to
+  need wrapping at narrow widths
+  - nested item
+1. numbered one
+
+- [ ] open checkbox
+- [x] done checkbox
+
+| quoted words that wrap as well when
+| the pane is narrow
+
+  const code = "a long code line that ca
+  nnot wrap by words so it hard wraps";
+
+----------------------------------------
+tail

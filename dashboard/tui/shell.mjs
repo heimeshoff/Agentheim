@@ -6,16 +6,19 @@ import { reduce, initialState } from './reducer.mjs';
 import { render } from './render.mjs';
 import { colorEnabled } from './palette.mjs';
 import { copyToClipboard } from './clipboard.mjs';
+import { loadDoc } from './reader.mjs';
 
 const ENTER_ALT = '\x1b[?1049h\x1b[?25l';
 const LEAVE_ALT = '\x1b[?25h\x1b[?1049l';
 
 const SEQ_KEYS = {
   '\x1b[A': 'up', '\x1b[B': 'down', '\x1b[C': 'right', '\x1b[D': 'left',
+  '\x1b[5~': 'pageup', '\x1b[6~': 'pagedown', '\x1b[H': 'home', '\x1b[F': 'end',
+  '\x1b[1~': 'home', '\x1b[4~': 'end', '\x1bOH': 'home', '\x1bOF': 'end',
   '\x1bOA': 'up', '\x1bOB': 'down', '\x1bOC': 'right', '\x1bOD': 'left',
 };
 const CHAR_KEYS = { k: 'up', j: 'down', h: 'left', l: 'right', q: 'quit', '\x03': 'quit',
-  ' ': 'space', a: 'column', w: 'work', r: 'refine', p: 'promote', x: 'dismiss' };
+  ' ': 'space', '\r': 'enter', '\n': 'enter', a: 'column', w: 'work', r: 'refine', p: 'promote', x: 'dismiss' };
 
 /** Decode one stdin chunk into key names (unknown input is dropped). */
 export function decodeKeys(chunk) {
@@ -83,6 +86,7 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
       let status = null;
       for (const eff of r.effects) {
         if (eff.type === 'launch') status = interpretLaunch(eff);
+        if (eff.type === 'open-doc') openDoc(eff.path);
       }
       if (status) state = reduce(state, { type: 'status', message: status }).state;
       paintScreen();
@@ -98,6 +102,11 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
       if (r.via === 'status') return `copy failed - run: ${eff.command}`;
       return `copied (${r.via}): ${eff.command}`;
     }
+    // Reader view: read the task file through the shared root-confined resolver
+    // (same guard as /api/doc); read-only, never writes (ADR-0017).
+    function openDoc(relPath) {
+      state = reduce(state, loadDoc(root, relPath)).state;
+    }
     function guarded(fn) {
       return (...a) => {
         if (finished) return;
@@ -105,6 +114,8 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
       };
     }
     const onData = guarded((chunk) => {
+      // Ctrl-C always exits, even from the reader where q means back
+      if (state.reader && String(chunk).includes('\x03')) return finish();
       for (const key of decodeKeys(chunk)) {
         if (finished) return;
         dispatch({ type: 'key', key });

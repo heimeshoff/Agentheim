@@ -3,6 +3,7 @@
 import { COLUMN_ORDER, columnLines } from './model.mjs';
 import { bodyHeight, workCounts } from './reducer.mjs';
 import { paint } from './palette.mjs';
+import { renderReader } from './reader-render.mjs';
 import { verbCountsHint } from './modeling-actions.mjs';
 import { dependencyCues, LEGEND } from './dependencies.mjs';
 import { selectedTicket } from './reducer.mjs';
@@ -17,6 +18,7 @@ export function render(state, { cols, rows, color = true } = {}) {
   cols = cols ?? state.size.cols;
   rows = rows ?? state.size.rows;
   const st = { ...state, size: { cols, rows } };
+  if (state.reader) return renderReader(st, { cols, rows, color });
   const h = bodyHeight(st);
   const out = [];
 

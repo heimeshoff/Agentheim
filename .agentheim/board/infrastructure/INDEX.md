@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 5
 - **Todo:** 1
-- **Doing:** 1
-- **Done:** 55
+- **Doing:** 0
+- **Done:** 56
 <!-- task-counts:end -->
 
 ### Todo
@@ -23,11 +23,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-zxv5y** — The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable (feature) — `doing/infrastructure-zxv5y-tui-read-task-markdown.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-zxv5y** — The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable (feature) — `done/infrastructure-zxv5y-tui-read-task-markdown.md`
 - **infrastructure-fq5hh** — Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session (feature) — `done/infrastructure-fq5hh-tui-multi-id-modeling-actions.md`
 - **infrastructure-a79w7** — The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it (feature) — `done/infrastructure-a79w7-tui-dependency-cues.md`
 - **infrastructure-c6q8x** — The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command (feature) — `done/infrastructure-c6q8x-tui-multiselect-and-work-launch.md`

@@ -8,6 +8,7 @@
 // eligibility come from the shared web-board modules (ADR-0071 grammar).
 import { COLUMN_ORDER, columnsFromTree, columnLines } from './model.mjs';
 import { eligibleFor } from '../app/selection-actions.js';
+import { readerMaxScroll, readerHeight } from './reader.mjs';
 import { workCommandFor, refineCommandFor, promoteCommandFor, dismissCommandFor } from '../app/modeling-command.js';
 
 const COMMANDS = {
@@ -70,6 +71,7 @@ export function initialState({ tree = null, cols = 80, rows = 24 } = {}) {
     migrationPending: false,
     selection: [],
     message: null,
+    reader: null,
   };
   return tree ? applyTree(base, tree) : base;
 }
@@ -101,6 +103,11 @@ export function reduce(state, event) {
       return { state: ensureAll({ ...state, size: { cols: event.cols, rows: event.rows } }), effects: [] };
     case 'key':
       return reduceKey({ ...state, message: null }, event.key);
+    case 'doc': {
+      // the reader's file text (or error) arrives from the shell's open-doc effect
+      if (!state.reader || state.reader.path !== event.path) return { state, effects: [] };
+      return { state: { ...state, reader: { ...state.reader, text: event.text ?? null, error: event.error || null } }, effects: [] };
+    }
     case 'status':
       return { state: { ...state, message: event.message || null }, effects: [] };
     default:
@@ -108,7 +115,27 @@ export function reduce(state, event) {
   }
 }
 
+function reduceReaderKey(state, key) {
+  const r = state.reader;
+  const max = readerMaxScroll(r, state.size);
+  const page = Math.max(1, readerHeight(state.size) - 1);
+  const to = (n) => ({ state: { ...state, reader: { ...r, scroll: Math.max(0, Math.min(max, n)) } }, effects: [] });
+  switch (key) {
+    case 'escape':
+    case 'quit':
+      return { state: { ...state, reader: null }, effects: [] };
+    case 'up': return to(r.scroll - 1);
+    case 'down': return to(r.scroll + 1);
+    case 'pageup': return to(r.scroll - page);
+    case 'pagedown': return to(r.scroll + page);
+    case 'home': return to(0);
+    case 'end': return to(max);
+    default: return { state, effects: [] };
+  }
+}
+
 function reduceKey(state, key) {
+  if (state.reader) return reduceReaderKey(state, key);
   const name = COLUMN_ORDER[state.col];
   switch (key) {
     case 'quit':
@@ -143,6 +170,14 @@ function reduceKey(state, key) {
         ? state.selection.filter((id) => !ids.includes(id))
         : [...state.selection, ...ids.filter((id) => !state.selection.includes(id))];
       return { state: { ...state, selection }, effects: [] };
+    }
+    case 'enter': {
+      const t = selectedTicket(state);
+      if (!t || !t.path) return { state, effects: [] };
+      return {
+        state: { ...state, reader: { id: t.id, title: t.title || t.id, path: t.path, text: null, error: null, scroll: 0 } },
+        effects: [{ type: 'open-doc', path: t.path }],
+      };
     }
     case 'escape':
       return { state: { ...state, selection: [] }, effects: [] };

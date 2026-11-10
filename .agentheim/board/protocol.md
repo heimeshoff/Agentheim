@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 14:04 -- Task verified and completed: infrastructure-zxv5y - The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable
+
+**Type:** Work / Task completion
+**Task:** infrastructure-zxv5y - The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable
+**Summary:** terminal board markdown reader view; /api/doc resolver extracted and shared
+**Duration:** 32m
+**Verification:** PASS (iteration 1, post-conflict re-verify)
+**Files changed:** 11
+**Tests added:** 10
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 14:01 -- Task verified and completed: infrastructure-fq5hh - Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session
 
 **Type:** Work / Task completion

@@ -10,6 +10,7 @@ import { createReadStream, existsSync, statSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { resolveInRoot } from './discovery.mjs';
+import { resolveDocFile } from './doc-resolve.mjs';
 import { buildTree } from './tree.mjs';
 import { searchCorpus } from './search.mjs';
 import { readBridgeSelection } from '../lib/bridge-selection.mjs';
@@ -37,26 +38,14 @@ export function handleTree(req, res, root) {
  */
 export function handleDoc(req, res, root, requestUrl) {
   const rawPath = requestUrl.searchParams.get('path');
-  if (!rawPath) {
-    res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('Missing required query parameter: path');
+  const resolved = resolveDocFile(root, rawPath);
+  if (resolved.status !== 200) {
+    const msg = { 400: 'Missing required query parameter: path', 403: 'Forbidden: path traversal rejected', 404: 'Not found' }[resolved.status];
+    res.writeHead(resolved.status, { 'content-type': 'text/plain; charset=utf-8' });
+    res.end(msg);
     return;
   }
-
-  let target;
-  try {
-    target = resolveInRoot(root, rawPath);
-  } catch {
-    res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('Forbidden: path traversal rejected');
-    return;
-  }
-
-  if (!existsSync(target) || !statSync(target).isFile()) {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('Not found');
-    return;
-  }
+  const target = resolved.target;
 
   res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8' });
   if (req.method === 'HEAD') {
