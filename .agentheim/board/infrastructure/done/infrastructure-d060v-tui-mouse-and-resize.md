@@ -1,7 +1,7 @@
 ---
 id: infrastructure-d060v
 title: The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
-status: doing
+status: done
 type: feature
 context: infrastructure
 created: 2026-11-10
@@ -49,3 +49,17 @@ yes for SGR left click, wheel, raw keys and resize in both Windows Terminal and 
 one gap is right-click inside Herdr. The dependency on infrastructure-h8w2n is satisfied.
 Narrowed by infrastructure-k3r7q. Retargeted to the tabbed one-column layout of infrastructure-sbk04
 (depends on it): hit-testing maps tabs, one-row cards and action-bar buttons, not four columns.
+
+## Verifier note (iteration 1)
+**REASONS:**
+- Check 5 (BC README sync) fails: `readmeDelta` is `[]`, but the diff adds the terminal board's mouse layer. README line 185 ("Tab bar, BC filter and action bar (terminal board, infrastructure-sbk04)" bullet) ends with "...so a later mouse layer (infrastructure-d060v) can hit-test them; no mouse handling exists yet." — stale once this integrates.
+- No README bullet records the new behaviour: SGR 1006 on at entry / off on every exit path; left click highlights, second click toggles selection; tab click switches; action-bar click fires the key's effect (only while nothing is selected); wheel scrolls active tab by 3 lines (or reader) without moving highlight; right/middle click, release, motion ignored; mouse inert while capturing input or help open; malformed/truncated reports swallowed.
+- Checks 1-4 passed (criteria mapped to tests, lib 886/886, dashboard 1210/1210, scope clean, technical names only).
+
+**SUGGESTED_FIX:** Return a `README_DELTA` with a `replace` op on the infrastructure-sbk04 "Tab bar, BC filter and action bar" bullet dropping "no mouse handling exists yet", plus a new terminal-board mouse bullet listing the rules above. No code change needed.
+
+**ITERATION_HINT:** likely-fixable
+
+## Outcome
+
+Added a mouse layer to the terminal board in `dashboard/tui/mouse.mjs`, wired into `dashboard/tui/shell.mjs` and covered by `dashboard/test/tui-mouse.test.mjs`. SGR 1006 mouse reporting is enabled at entry and disabled on every exit path. A left click highlights a card and a second click toggles selection. A tab click switches tabs. An action-bar click fires the key's effect only while nothing is selected. The wheel scrolls the active tab (or reader) by 3 lines without moving the highlight. Right and middle clicks, release and motion are ignored, the mouse is inert during input capture or help, and malformed reports are swallowed. Iteration 2 added the BC README delta that drops the stale "no mouse handling exists yet" clause and records these rules.

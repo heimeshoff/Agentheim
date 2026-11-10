@@ -8,9 +8,10 @@ import { colorEnabled } from './palette.mjs';
 import { copyToClipboard } from './clipboard.mjs';
 import { decodeInputEvents } from './capture.mjs';
 import { loadDoc } from './reader.mjs';
+import { extractMouse, reduceMouse, MOUSE_ON, MOUSE_OFF } from './mouse.mjs';
 
-const ENTER_ALT = '\x1b[?1049h\x1b[?25l';
-const LEAVE_ALT = '\x1b[?25h\x1b[?1049l';
+const ENTER_ALT = '\x1b[?1049h\x1b[?25l' + MOUSE_ON;
+const LEAVE_ALT = MOUSE_OFF + '\x1b[?25h\x1b[?1049l';
 
 export const SEQ_KEYS = {
   '\x1b[A': 'up', '\x1b[B': 'down', '\x1b[C': 'right', '\x1b[D': 'left',
@@ -81,7 +82,7 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
       if (err) reject(err); else resolve();
     }
     function dispatch(event) {
-      const r = reduce(state, event);
+      const r = event.type === 'mouse' ? reduceMouse(state, event) : reduce(state, event);
       state = r.state;
       for (const eff of r.effects) if (eff.type === 'quit') return finish();
       let status = null;
@@ -114,7 +115,10 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
         try { fn(...a); } catch (e) { finish(e); }
       };
     }
-    const onData = guarded((chunk) => {
+    const onData = guarded((raw) => {
+      const { events: mouse, rest: chunk } = extractMouse(raw);
+      for (const ev of mouse) { if (finished) return; dispatch(ev); }
+      if (!chunk && mouse.length) return;
       // Ctrl-C always exits, even from the reader where q means back
       if ((state.reader || state.help) && String(chunk).includes('\x03')) return finish();
       if (state.input) {

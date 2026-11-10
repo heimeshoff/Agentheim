@@ -5,6 +5,41 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 18:19 -- Task verified and completed: infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
+
+**Type:** Work / Task completion
+**Task:** infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
+**Summary:** terminal board accepts SGR mouse click and wheel and keeps the highlight across resize
+**Duration:** 14m
+**Verification:** PASS (iteration 2)
+**Files changed:** 3
+**Tests added:** 12
+**ADRs written:** none
+
+---
+
+## 2026-11-10 18:17 -- Verification failed: infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
+**Iteration:** 1 of 3
+**Reasons:** BC README sync — empty README_DELTA leaves the Launch-effect bullet saying Herdr launch is a later slice, Herdr launch library bullet lacks createBoardHerdrLauncher and its rules, session anchor missing from the language
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
+## 2026-11-10 18:16 -- Verification failed: infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-d060v - The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized
+**Iteration:** 1 of 3
+**Reasons:** BC README sync — empty README_DELTA leaves the sbk04 Tab bar bullet saying no mouse handling exists yet, and no bullet records the new mouse rules
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-11-10 18:11 -- Batch started: [infrastructure-mqbhr, infrastructure-d060v]
 
 **Type:** Work / Batch start
