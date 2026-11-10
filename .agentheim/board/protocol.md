@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 22:23 -- Modeling / Captured: infrastructure-getbv - The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached
+
+**Type:** Modeling / Capture
+**BC:** infrastructure
+**Filed to:** todo
+**Summary:** The events test for a tree-changed frame waits a fixed 120 ms for the watcher and writes once, so it fails at random in full-suite runs on Windows. Captured a ready, test-only fix: repeat the write until the event arrives.
+
+---
+
 ## 2026-11-10 21:38 -- Work session ended
 
 **Type:** Work / Session end
