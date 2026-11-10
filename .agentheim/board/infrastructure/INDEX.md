@@ -10,14 +10,15 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 2
-- **Todo:** 1
+- **Backlog:** 1
+- **Todo:** 2
 - **Doing:** 0
 - **Done:** 60
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `todo/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 - **infrastructure-d060v** — The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized (feature) — `todo/infrastructure-d060v-tui-mouse-and-resize.md`
 <!-- todo-list:end -->
 
@@ -60,7 +61,6 @@ research touching this BC, and concept synthesis pages.
 
 ### Backlog
 <!-- backlog-list:start -->
-- **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `backlog/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 - **infrastructure-zrcd1** — Bundle only the flowchart diagram type of mermaid, so a mermaid upgrade commits far less than ~3.3 MB of dist chunks (refactor) — `backlog/infrastructure-zrcd1-mermaid-flowchart-only-bundle.md`
 <!-- backlog-list:end -->
 

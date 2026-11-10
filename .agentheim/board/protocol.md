@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:44 -- Modeling / Promoted: infrastructure-mqbhr - The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
+
+**Type:** Modeling / Promote
+**BC:** infrastructure
+**From → To:** backlog → todo
+
+---
+
 ## 2026-11-10 17:44 -- Modeling / Dismissed: infrastructure-p4v7k
 
 **Type:** Modeling / Dismiss

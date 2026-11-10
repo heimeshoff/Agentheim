@@ -1,7 +1,7 @@
 ---
 id: infrastructure-mqbhr
 title: The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time
-status: backlog
+status: todo
 type: feature
 context: infrastructure
 created: 2026-11-10
