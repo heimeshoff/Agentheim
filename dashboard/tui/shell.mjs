@@ -6,6 +6,7 @@ import { reduce, initialState } from './reducer.mjs';
 import { render } from './render.mjs';
 import { colorEnabled } from './palette.mjs';
 import { copyToClipboard } from './clipboard.mjs';
+import { decodeInputEvents } from './capture.mjs';
 import { loadDoc } from './reader.mjs';
 
 const ENTER_ALT = '\x1b[?1049h\x1b[?25l';
@@ -18,7 +19,7 @@ const SEQ_KEYS = {
   '\x1bOA': 'up', '\x1bOB': 'down', '\x1bOC': 'right', '\x1bOD': 'left',
 };
 const CHAR_KEYS = { k: 'up', j: 'down', h: 'left', l: 'right', q: 'quit', '\x03': 'quit',
-  ' ': 'space', '\r': 'enter', '\n': 'enter', a: 'column', w: 'work', r: 'refine', p: 'promote', x: 'dismiss' };
+  ' ': 'space', '\r': 'enter', '\n': 'enter', a: 'column', w: 'work', r: 'refine', p: 'promote', x: 'dismiss', c: 'capture' };
 
 /** Decode one stdin chunk into key names (unknown input is dropped). */
 export function decodeKeys(chunk) {
@@ -116,6 +117,14 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
     const onData = guarded((chunk) => {
       // Ctrl-C always exits, even from the reader where q means back
       if (state.reader && String(chunk).includes('\x03')) return finish();
+      if (state.input) {
+        if (String(chunk).includes('')) return finish();
+        for (const ev of decodeInputEvents(chunk)) {
+          if (finished) return;
+          dispatch(ev);
+        }
+        return;
+      }
       for (const key of decodeKeys(chunk)) {
         if (finished) return;
         dispatch({ type: 'key', key });

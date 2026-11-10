@@ -5,6 +5,7 @@ import { bodyHeight, workCounts } from './reducer.mjs';
 import { paint } from './palette.mjs';
 import { renderReader } from './reader-render.mjs';
 import { verbCountsHint } from './modeling-actions.mjs';
+import { inputLine } from './capture.mjs';
 import { dependencyCues, LEGEND } from './dependencies.mjs';
 import { selectedTicket } from './reducer.mjs';
 
@@ -63,8 +64,9 @@ export function render(state, { cols, rows, color = true } = {}) {
     out.push(row);
   }
 
-  let foot = ' move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  q quit';
-  if (state.message) foot = ` ${state.message}`;
+  let foot = ' move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  c capture  q quit';
+  if (state.input) foot = inputLine(state.input);
+  else if (state.message) foot = ` ${state.message}`;
   else if (state.selection.length) foot = ` ${state.selection.length} selected  ${verbCountsHint(state)}`;
   out.push(paint(fit(LEGEND, cols), 'dim', color));
   out.push(paint(fit(foot, cols), 'dim', color));

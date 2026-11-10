@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
  ! blocked  < held by highlight  ) waits on highlight  +n off-screen            
- move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  q quit  
+ move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  c captu~

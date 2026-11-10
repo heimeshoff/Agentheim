@@ -9,6 +9,7 @@
 import { COLUMN_ORDER, columnsFromTree, columnLines } from './model.mjs';
 import { eligibleFor } from '../app/selection-actions.js';
 import { readerMaxScroll, readerHeight } from './reader.mjs';
+import { reduceInput, emptyInput } from './capture.mjs';
 import { workCommandFor, refineCommandFor, promoteCommandFor, dismissCommandFor } from '../app/modeling-command.js';
 
 const COMMANDS = {
@@ -72,6 +73,7 @@ export function initialState({ tree = null, cols = 80, rows = 24 } = {}) {
     selection: [],
     message: null,
     reader: null,
+    input: null,
   };
   return tree ? applyTree(base, tree) : base;
 }
@@ -101,6 +103,8 @@ export function reduce(state, event) {
       return { state: applyTree(state, event.tree), effects: [] };
     case 'resize':
       return { state: ensureAll({ ...state, size: { cols: event.cols, rows: event.rows } }), effects: [] };
+    case 'text':
+      return state.input ? reduceInput(state, event) : { state, effects: [] };
     case 'key':
       return reduceKey({ ...state, message: null }, event.key);
     case 'doc': {
@@ -135,6 +139,7 @@ function reduceReaderKey(state, key) {
 }
 
 function reduceKey(state, key) {
+  if (state.input) return reduceInput(state, { type: 'key', key });
   if (state.reader) return reduceReaderKey(state, key);
   const name = COLUMN_ORDER[state.col];
   switch (key) {
@@ -179,6 +184,8 @@ function reduceKey(state, key) {
         effects: [{ type: 'open-doc', path: t.path }],
       };
     }
+    case 'capture':
+      return { state: { ...state, input: emptyInput() }, effects: [] };
     case 'escape':
       return { state: { ...state, selection: [] }, effects: [] };
     case 'work':
