@@ -11,21 +11,21 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 5
-- **Todo:** 4
-- **Doing:** 0
+- **Todo:** 1
+- **Doing:** 3
 - **Done:** 53
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **infrastructure-a79w7** — The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it (feature) — `todo/infrastructure-a79w7-tui-dependency-cues.md`
 - **infrastructure-m70rr** — A capture prompt line on the terminal board launches a modeling session from typed text (feature) — `todo/infrastructure-m70rr-tui-capture-prompt-line.md`
-- **infrastructure-zxv5y** — The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable (feature) — `todo/infrastructure-zxv5y-tui-read-task-markdown.md`
-- **infrastructure-fq5hh** — Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session (feature) — `todo/infrastructure-fq5hh-tui-multi-id-modeling-actions.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **infrastructure-a79w7** — The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it (feature) — `doing/infrastructure-a79w7-tui-dependency-cues.md`
+- **infrastructure-zxv5y** — The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable (feature) — `doing/infrastructure-zxv5y-tui-read-task-markdown.md`
+- **infrastructure-fq5hh** — Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session (feature) — `doing/infrastructure-fq5hh-tui-multi-id-modeling-actions.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

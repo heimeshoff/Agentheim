@@ -1,7 +1,7 @@
 ---
 id: infrastructure-a79w7
 title: The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10

@@ -1,7 +1,7 @@
 ---
 id: infrastructure-zxv5y
 title: The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10

@@ -1,7 +1,7 @@
 ---
 id: infrastructure-fq5hh
 title: Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10

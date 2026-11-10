@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:52 -- Batch started: [infrastructure-fq5hh, infrastructure-zxv5y, infrastructure-a79w7]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-fq5hh - Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session, infrastructure-zxv5y - The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable, infrastructure-a79w7 - The terminal board marks blocked cards and shows what the highlighted card waits on and what waits on it
+**Parallel:** yes (3 workers, wave 4 — cap 3; infrastructure-m70rr held to next wave by the cap. All four edit dashboard/tui/ reducer/render/shell: merge-back ordered sequentially fq5hh → zxv5y → a79w7, real conflicts go through the ADR-0072 ladder)
+
+---
+
 ## 2026-11-10 13:51 -- Task verified and completed: infrastructure-c6q8x - The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command
 
 **Type:** Work / Task completion
