@@ -17,7 +17,7 @@ prior_art: [infrastructure-k7w2r, infrastructure-p9d4m, infrastructure-a79w7, in
 ## Why
 Four side-by-side columns leave each column about a quarter of the pane. Titles then wrap over
 several lines and the id and type do not fit. The builder wants the layout from their mock-up
-(`Screenshot 2026-11-10 154855.png`, repo root, from another project's board). A tab bar across the
+(`.agentheim/knowledge/contexts/infrastructure/mockups/tui-tabbed-board-2026-11-10.png`, from another project's board). A tab bar across the
 top names the columns with their counts. Below it, one column fills the full width, with one row per
 task and the title on the right.
 
@@ -90,7 +90,7 @@ correctly from text alone.
 - [ ] The layout matches the builder's mock-up in a real terminal / Herdr pane. [human-eye]
 
 ## Notes
-- Mock-up: `Screenshot 2026-11-10 154855.png` (repo root, untracked). It shows a German-language
+- Mock-up: `.agentheim/knowledge/contexts/infrastructure/mockups/tui-tabbed-board-2026-11-10.png`. It shows a German-language
   board from another project. Labels here stay in English (`needs:`, `help`, `all`).
 - The Herdr session status in the mock-up's title line (`w4:p1 claude · idle`) is deliberately out
   of scope. The builder excluded it; capture it separately if wanted, after infrastructure-mqbhr.
