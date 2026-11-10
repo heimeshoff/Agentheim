@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 5
 - **Todo:** 4
-- **Doing:** 1
-- **Done:** 52
+- **Doing:** 0
+- **Done:** 53
 <!-- task-counts:end -->
 
 ### Todo
@@ -26,11 +26,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-c6q8x** — The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command (feature) — `doing/infrastructure-c6q8x-tui-multiselect-and-work-launch.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-c6q8x** — The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command (feature) — `done/infrastructure-c6q8x-tui-multiselect-and-work-launch.md`
 - **infrastructure-mg284** — Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting (spike) — `done/infrastructure-mg284-tui-terminal-herdr-facts.md`
 - **infrastructure-rch2v** — agentheim-dashboard board shows the kanban columns in the terminal with keyboard navigation and live refresh — the walking skeleton of the terminal board (feature) — `done/infrastructure-rch2v-tui-board-skeleton.md`
 - **infrastructure-zvzed** — Extract the Herdr argv, agent-naming and spawn plumbing out of bridge-launch-api into lib/herdr-launch.mjs so the terminal board can launch without the HTTP server (refactor) — `done/infrastructure-zvzed-extract-herdr-launch-lib.md`

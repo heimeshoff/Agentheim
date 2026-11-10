@@ -1,8 +1,30 @@
 // Pure reducer: reduce(state, event) -> { state, effects }. No I/O.
 // Events: {type:'key', key}  key in up|down|left|right|quit
 //         {type:'tree', tree} {type:'resize', cols, rows}
-// Effects: {type:'quit'}
+//         key also: space (toggle select) column (select/clear column) escape (clear)
+//         work refine promote dismiss;  {type:'status', message}
+// Effects: {type:'quit'} | {type:'launch', action, ids, command}
+// Selection is a list of ticket ids (survives live refresh by id). Command text and
+// eligibility come from the shared web-board modules (ADR-0071 grammar).
 import { COLUMN_ORDER, columnsFromTree, columnLines } from './model.mjs';
+import { eligibleFor } from '../app/selection-actions.js';
+import { workCommandFor, refineCommandFor, promoteCommandFor, dismissCommandFor } from '../app/modeling-command.js';
+
+const COMMANDS = {
+  work: workCommandFor,
+  refine: refineCommandFor,
+  promote: promoteCommandFor,
+  dismiss: dismissCommandFor,
+};
+
+function allTickets(state) {
+  return COLUMN_ORDER.flatMap((c) => state.cols[c]);
+}
+
+/** Action-line counts for the work action over the current selection. */
+export function workCounts(state) {
+  return eligibleFor('work', state.selection, allTickets(state));
+}
 
 /** Rows available to a column body: total minus title, column header, footer. */
 export function bodyHeight(state) {
@@ -46,6 +68,8 @@ export function initialState({ tree = null, cols = 80, rows = 24 } = {}) {
     size: { cols, rows },
     projectName: null,
     migrationPending: false,
+    selection: [],
+    message: null,
   };
   return tree ? applyTree(base, tree) : base;
 }
@@ -58,8 +82,10 @@ function applyTree(state, tree) {
     const found = prev ? cols[c].findIndex((t) => t.id === prev.id) : -1;
     rows[c] = found >= 0 ? found : Math.max(0, Math.min(state.rows[c], cols[c].length - 1));
   }
+  const present = new Set(COLUMN_ORDER.flatMap((c) => cols[c].map((t) => t.id)));
   return ensureAll({
     ...state,
+    selection: state.selection.filter((id) => present.has(id)),
     cols,
     rows,
     projectName: (tree && tree.project && tree.project.name) || null,
@@ -74,7 +100,9 @@ export function reduce(state, event) {
     case 'resize':
       return { state: ensureAll({ ...state, size: { cols: event.cols, rows: event.rows } }), effects: [] };
     case 'key':
-      return reduceKey(state, event.key);
+      return reduceKey({ ...state, message: null }, event.key);
+    case 'status':
+      return { state: { ...state, message: event.message || null }, effects: [] };
     default:
       return { state, effects: [] };
   }
@@ -100,9 +128,52 @@ function reduceKey(state, key) {
       const s = { ...state, rows: { ...state.rows, [name]: row } };
       return { state: ensureVisible(s, name), effects: [] };
     }
+    case 'space': {
+      const t = selectedTicket(state);
+      if (!t) return { state, effects: [] };
+      const on = state.selection.includes(t.id);
+      const selection = on ? state.selection.filter((id) => id !== t.id) : [...state.selection, t.id];
+      return { state: { ...state, selection }, effects: [] };
+    }
+    case 'column': {
+      const ids = state.cols[name].map((t) => t.id);
+      if (ids.length === 0) return { state, effects: [] };
+      const all = ids.every((id) => state.selection.includes(id));
+      const selection = all
+        ? state.selection.filter((id) => !ids.includes(id))
+        : [...state.selection, ...ids.filter((id) => !state.selection.includes(id))];
+      return { state: { ...state, selection }, effects: [] };
+    }
+    case 'escape':
+      return { state: { ...state, selection: [] }, effects: [] };
+    case 'work':
+    case 'refine':
+    case 'promote':
+    case 'dismiss':
+      return reduceAction(state, key);
     default:
       return { state, effects: [] };
   }
+}
+
+function reduceAction(state, action) {
+  const hl = selectedTicket(state);
+  // work acts on the selection (or the highlighted card when nothing is selected);
+  // refine/promote/dismiss act on the highlighted card only: exactly one id.
+  const ids = action === 'work' && state.selection.length ? state.selection : hl ? [hl.id] : [];
+  if (ids.length === 0) return { state: { ...state, message: `${action}: nothing to act on` }, effects: [] };
+  const { eligible, ineligible } = eligibleFor(action, ids, allTickets(state));
+  if (eligible.length === 0) {
+    const why = action === 'work' ? 'no selected card is ready (todo with every dependency done)' : `the card is not eligible for ${action}`;
+    return { state: { ...state, message: `${action}: ${why}` }, effects: [] };
+  }
+  const command = COMMANDS[action](eligible);
+  const selection = action === 'work' ? state.selection.filter((id) => !eligible.includes(id)) : state.selection;
+  const note = ineligible.length ? ` (${ineligible.length} not ready, still selected)` : '';
+  return {
+    state: { ...state, selection, message: `${action}: launching ${eligible.length}${note}` },
+    effects: [{ type: 'launch', action, ids: eligible, command }],
+  };
 }
 
 /** The ticket under the highlight, or null (empty column). */

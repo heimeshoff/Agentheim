@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
- arrows/hjkl move   q quit                                                                                              
+ move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  q quit                                          

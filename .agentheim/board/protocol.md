@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:51 -- Task verified and completed: infrastructure-c6q8x - The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command
+
+**Type:** Work / Task completion
+**Task:** infrastructure-c6q8x - The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command
+**Summary:** terminal board multi-select, one scoped work launch effect, no-bridge clipboard interpreter
+**Duration:** 6m
+**Verification:** PASS (iteration 1)
+**Files changed:** 7
+**Tests added:** 12
+**ADRs written:** none
+
+---
+
 ## 2026-11-10 13:49 -- Task verified and completed: infrastructure-mg284 - Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting
 
 **Type:** Work / Task completion

@@ -1,7 +1,7 @@
 ---
 id: infrastructure-c6q8x
 title: The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command
-status: doing
+status: done
 type: feature
 context: infrastructure
 created: 2026-11-10
@@ -41,3 +41,14 @@ The builder wants to select several tasks and work on only those, together, in o
 ## Notes
 Command text and eligibility come from dashboard/app/modeling-command.js and
 dashboard/app/selection-actions.js — import them, do not re-implement.
+
+## Outcome
+
+Terminal board multi-select and work launch (slice 2 of ADR-0086).
+
+- `dashboard/tui/reducer.mjs`: state gains `selection` (ids) and `message`; keys `space`, `column`, `escape`, `work`, `refine`, `promote`, `dismiss`; a `status` event. Eligibility via `eligibleFor` and command text via `workCommandFor`/`refineCommandFor`/`promoteCommandFor`/`dismissCommandFor` (imported, not re-implemented). Work emits ONE `{type:'launch', action, ids, command}` with only the eligible ids and keeps ineligible ones selected; zero eligible emits nothing and sets a message. Refine/promote/dismiss emit exactly one id (the highlighted card). Selection is pruned to still-existing ids on refresh.
+- `dashboard/tui/clipboard.mjs`: `copyToClipboard(text, {platform, spawn, osc52})` — per-platform command chain, then OSC 52, then `via:'status'`; `windowsHide: true`.
+- `dashboard/tui/shell.mjs`: decodes space/a/w/r/p/x and a lone Esc byte; interprets launch effects with the clipboard (new injectable `platform`/`spawn` options) and shows the result in the status line.
+- `dashboard/tui/render.mjs`: `*` selection glyph in the second marker cell (`>*` highlighted+selected), action line (`N selected  work X of N`) and message in the footer; footer help text shortened.
+- Snapshots `board-80x24.txt` / `board-120x40.txt` were regenerated intentionally (footer help text changed only).
+- Tests: `dashboard/test/tui-select-launch.test.mjs` (11) — drive the reducer and the shell (fake tty, recording spawn) for 5-selected/3-eligible, ineligible-stay-selected, zero-eligible, per-platform commands, OSC 52 and status fallbacks, one-id modeling effects, glyph, and a real-tree run asserting nothing under `.agentheim/` changes. Full suites: dashboard 1141 pass, lib 878 pass.

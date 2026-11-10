@@ -5,6 +5,7 @@
 import { reduce, initialState } from './reducer.mjs';
 import { render } from './render.mjs';
 import { colorEnabled } from './palette.mjs';
+import { copyToClipboard } from './clipboard.mjs';
 
 const ENTER_ALT = '\x1b[?1049h\x1b[?25l';
 const LEAVE_ALT = '\x1b[?25h\x1b[?1049l';
@@ -13,7 +14,8 @@ const SEQ_KEYS = {
   '\x1b[A': 'up', '\x1b[B': 'down', '\x1b[C': 'right', '\x1b[D': 'left',
   '\x1bOA': 'up', '\x1bOB': 'down', '\x1bOC': 'right', '\x1bOD': 'left',
 };
-const CHAR_KEYS = { k: 'up', j: 'down', h: 'left', l: 'right', q: 'quit', '\x03': 'quit' };
+const CHAR_KEYS = { k: 'up', j: 'down', h: 'left', l: 'right', q: 'quit', '\x03': 'quit',
+  ' ': 'space', a: 'column', w: 'work', r: 'refine', p: 'promote', x: 'dismiss' };
 
 /** Decode one stdin chunk into key names (unknown input is dropped). */
 export function decodeKeys(chunk) {
@@ -22,7 +24,11 @@ export function decodeKeys(chunk) {
   for (let i = 0; i < s.length; ) {
     if (s[i] === '\x1b') {
       const m = /^\x1b(?:\[[0-9;?]*[A-Za-z~]|O[A-Za-z])/.exec(s.slice(i));
-      if (!m) { i += 1; continue; }
+      if (!m) {
+        if (i === s.length - 1) keys.push('escape'); // a lone Esc keypress
+        i += 1;
+        continue;
+      }
       const k = SEQ_KEYS[m[0]];
       if (k) keys.push(k);
       i += m[0].length;
@@ -39,7 +45,7 @@ export function decodeKeys(chunk) {
  * Run the board until quit. Resolves on q / Ctrl-C; rejects with the error after
  * restoring the terminal when a handler throws or an uncaught error fires.
  */
-export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.env, proc = process }) {
+export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.env, proc = process, platform = process.platform, spawn }) {
   return new Promise((resolve, reject) => {
     const color = colorEnabled(env);
     let state = initialState({
@@ -74,7 +80,23 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
       const r = reduce(state, event);
       state = r.state;
       for (const eff of r.effects) if (eff.type === 'quit') return finish();
+      let status = null;
+      for (const eff of r.effects) {
+        if (eff.type === 'launch') status = interpretLaunch(eff);
+      }
+      if (status) state = reduce(state, { type: 'status', message: status }).state;
       paintScreen();
+    }
+    // No-bridge launch interpreter (ADR-0086): copy the command; launching into
+    // Herdr is a later slice. The board never moves a task file (ADR-0017).
+    function interpretLaunch(eff) {
+      const r = copyToClipboard(eff.command, {
+        platform,
+        spawn,
+        osc52: (seq) => (stdout.isTTY ? (stdout.write(seq), true) : false),
+      });
+      if (r.via === 'status') return `copy failed - run: ${eff.command}`;
+      return `copied (${r.via}): ${eff.command}`;
     }
     function guarded(fn) {
       return (...a) => {

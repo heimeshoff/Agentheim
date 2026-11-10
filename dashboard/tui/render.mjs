@@ -1,7 +1,7 @@
 // Pure renderer: render(state, {cols, rows, color}) -> string[] (exactly `rows`
 // lines, each `cols` visible cells wide). No I/O. ASCII-only cell math.
 import { COLUMN_ORDER, columnLines } from './model.mjs';
-import { bodyHeight } from './reducer.mjs';
+import { bodyHeight, workCounts } from './reducer.mjs';
 import { paint } from './palette.mjs';
 
 function fit(text, width) {
@@ -50,13 +50,16 @@ export function render(state, { cols, rows, color = true } = {}) {
         return;
       }
       const selected = i === state.col && line.idx === state.rows[c];
-      const cell = fit(`${selected ? '>' : ' '} ${line.ticket.title || line.ticket.id}`, w);
+      const cell = fit(`${selected ? '>' : ' '}${state.selection.includes(line.ticket.id) ? '*' : ' '}${line.ticket.title || line.ticket.id}`, w);
       row += selected ? paint(cell, 'select', color) : cell;
     });
     out.push(row);
   }
 
-  out.push(paint(fit(' arrows/hjkl move   q quit', cols), 'dim', color));
+  let foot = ' move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  q quit';
+  if (state.message) foot = ` ${state.message}`;
+  else if (state.selection.length) foot = ` ${state.selection.length} selected  ${workCounts(state).hint}  r/p/x: highlighted card`;
+  out.push(paint(fit(foot, cols), 'dim', color));
   while (out.length < rows) out.push(' '.repeat(cols));
   return out.slice(0, rows);
 }
