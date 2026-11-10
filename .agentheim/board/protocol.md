@@ -5,6 +5,24 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 21:38 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 9m
+**Completed:** 2 (first-try PASS: 0, re-dispatched: 2, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 0
+**Lost-result escalations:** 0
+**Dispatches:** infrastructure-t4v8n: 2, infrastructure-epa4a: 2
+**Commits:** 4
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (2 tasks)
+**Carry-over:** left behind (user WIP, 1 file)
+
+---
+
 ## 2026-11-10 21:37 -- Task verified and completed: infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
 
 **Type:** Work / Task completion
