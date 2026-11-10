@@ -5,6 +5,17 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 17:43 -- Modeling / Refined: infrastructure-p4v7k - TUI launch effect handles agent_not_ready and always passes --cwd; focus read from pane layout
+
+**Type:** Modeling / Refine
+**BC:** infrastructure
+**Status after:** backlog (folded into infrastructure-mqbhr; p4v7k is dismissed next)
+**Summary:** Folded p4v7k into infrastructure-mqbhr, since only mqbhr builds the beside-the-board launch effect. mqbhr gains four criteria: --cwd and --no-focus on every TUI split, agent_not_ready counts as launched-and-blocked, and focus is never read from pane list. It also adds the closed-anchor and neighbour-shape details from the ADR-0086 amendments. The builder chose --no-focus, so focus stays on the board. That choice closes the last open spike point and unblocks mqbhr.
+**Also refined:** infrastructure-mqbhr
+**ADRs written:** none (ADR-0086 amended)
+
+---
+
 ## 2026-11-10 17:42 -- Modeling / Dismissed: infrastructure-k3r7q
 
 **Type:** Modeling / Dismiss

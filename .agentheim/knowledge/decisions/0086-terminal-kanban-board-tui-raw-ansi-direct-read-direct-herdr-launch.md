@@ -156,3 +156,7 @@ Consequences for the decision:
 - **Mitigation for the one gap (right-click inside Herdr).** No action may be reachable only by right-click: any right-click affordance needs a keyboard or left-click equivalent, and right-click events are ignored without error where they do arrive. Follow-up infrastructure-k3r7q narrows infrastructure-d060v accordingly.
 - Keyboard stays the primary input (ADR-0086 unchanged); mouse remains an additive convenience.
 - The probe script `scripts/spikes/tui-terminal-probe.mjs` has served its purpose and is deleted.
+
+## Amendment (2026-11-10, infrastructure-p4v7k)
+
+The builder settled the open focus choice from the infrastructure-mg284 amendment. **A launch from the terminal board passes `--no-focus` on every `pane split`, so UI focus stays on the board pane.** The builder keeps navigating and launching, and moves to a session themselves. The web board's Herdr path (ADR-0082, `--focus`) is unchanged. The spike's three launch rules (`--cwd <root>` on every split, `agent_not_ready` counts as "launched, needs the builder", focus read only from `pane layout`) are now acceptance criteria of infrastructure-mqbhr. infrastructure-p4v7k, which carried them, was folded into it and dismissed.
