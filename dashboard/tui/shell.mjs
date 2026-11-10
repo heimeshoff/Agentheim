@@ -12,13 +12,13 @@ import { loadDoc } from './reader.mjs';
 const ENTER_ALT = '\x1b[?1049h\x1b[?25l';
 const LEAVE_ALT = '\x1b[?25h\x1b[?1049l';
 
-const SEQ_KEYS = {
+export const SEQ_KEYS = {
   '\x1b[A': 'up', '\x1b[B': 'down', '\x1b[C': 'right', '\x1b[D': 'left',
   '\x1b[5~': 'pageup', '\x1b[6~': 'pagedown', '\x1b[H': 'home', '\x1b[F': 'end',
   '\x1b[1~': 'home', '\x1b[4~': 'end', '\x1bOH': 'home', '\x1bOF': 'end',
   '\x1bOA': 'up', '\x1bOB': 'down', '\x1bOC': 'right', '\x1bOD': 'left',
 };
-const CHAR_KEYS = { k: 'up', j: 'down', h: 'left', l: 'right', q: 'quit', '\x03': 'quit',
+export const CHAR_KEYS = { h: 'help', q: 'quit', '\x03': 'quit',
   ' ': 'space', '\r': 'enter', '\n': 'enter', a: 'column', w: 'work', r: 'refine', p: 'promote', x: 'dismiss', c: 'capture' };
 
 /** Decode one stdin chunk into key names (unknown input is dropped). */
@@ -116,7 +116,7 @@ export function runBoard({ root, stdin, stdout, buildTree, watch, env = process.
     }
     const onData = guarded((chunk) => {
       // Ctrl-C always exits, even from the reader where q means back
-      if (state.reader && String(chunk).includes('\x03')) return finish();
+      if ((state.reader || state.help) && String(chunk).includes('\x03')) return finish();
       if (state.input) {
         if (String(chunk).includes('')) return finish();
         for (const ev of decodeInputEvents(chunk)) {

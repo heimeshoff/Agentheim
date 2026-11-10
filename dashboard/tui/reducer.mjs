@@ -6,7 +6,8 @@
 // Effects: {type:'quit'} | {type:'launch', action, ids, command}
 // Selection is a list of ticket ids (survives live refresh by id). Command text and
 // eligibility come from the shared web-board modules (ADR-0071 grammar).
-import { COLUMN_ORDER, columnsFromTree, columnLines } from './model.mjs';
+import { COLUMN_ORDER, columnsFromTree } from './model.mjs';
+import { columnWidths, layoutColumn, cardSpan } from './layout.mjs';
 import { eligibleFor } from '../app/selection-actions.js';
 import { readerMaxScroll, readerHeight } from './reader.mjs';
 import { reduceInput, emptyInput } from './capture.mjs';
@@ -28,27 +29,25 @@ export function workCounts(state) {
   return eligibleFor('work', state.selection, allTickets(state));
 }
 
-/** Rows available to a column body: total minus title, column header, footer. */
+/** Rows available to a column body: total minus title, column header, footer line. */
 export function bodyHeight(state) {
-  return Math.max(1, state.size.rows - 4);
+  return Math.max(1, state.size.rows - 3);
 }
 
-function selectedLine(lines, row) {
-  return lines.findIndex((l) => l.kind === 'card' && l.idx === row);
-}
-
-/** Adjust one column's scroll so its selected card stays in view. */
+/** Adjust one column's scroll so its whole highlighted card stays in view (when it fits). */
 function ensureVisible(state, name) {
   const tickets = state.cols[name];
-  const lines = columnLines(tickets);
+  const width = columnWidths(state.size.cols)[COLUMN_ORDER.indexOf(name)];
+  const lines = layoutColumn(tickets, width);
   const h = bodyHeight(state);
   let scroll = state.scroll[name] || 0;
-  const sel = tickets.length ? selectedLine(lines, state.rows[name]) : -1;
-  if (sel >= 0) {
-    if (sel < scroll) scroll = sel;
-    if (sel >= scroll + h) scroll = sel - h + 1;
+  const span = tickets.length ? cardSpan(lines, state.rows[name]) : null;
+  if (span) {
+    const [first, last] = span;
+    if (last >= scroll + h) scroll = last - h + 1;
+    if (first < scroll) scroll = first;
     // keep the BC header visible when it sits directly above the first card shown
-    if (scroll === sel && sel > 0 && lines[sel - 1].kind === 'bc' && h > 1) scroll = sel - 1;
+    if (scroll === first && first > 0 && lines[first - 1].kind === 'bc' && h > 1 && last - (first - 1) < h) scroll = first - 1;
   }
   scroll = Math.max(0, Math.min(scroll, Math.max(0, lines.length - h)));
   if (scroll === state.scroll[name]) return state;
@@ -74,6 +73,7 @@ export function initialState({ tree = null, cols = 80, rows = 24 } = {}) {
     message: null,
     reader: null,
     input: null,
+    help: false,
   };
   return tree ? applyTree(base, tree) : base;
 }
@@ -141,6 +141,10 @@ function reduceReaderKey(state, key) {
 function reduceKey(state, key) {
   if (state.input) return reduceInput(state, { type: 'key', key });
   if (state.reader) return reduceReaderKey(state, key);
+  if (state.help) {
+    // the help box swallows every key but its closers
+    return key === 'escape' || key === 'quit' || key === 'help' ? { state: { ...state, help: false }, effects: [] } : { state, effects: [] };
+  }
   const name = COLUMN_ORDER[state.col];
   switch (key) {
     case 'quit':
@@ -184,6 +188,8 @@ function reduceKey(state, key) {
         effects: [{ type: 'open-doc', path: t.path }],
       };
     }
+    case 'help':
+      return { state: { ...state, help: true }, effects: [] };
     case 'capture':
       return { state: { ...state, input: emptyInput() }, effects: [] };
     case 'escape':

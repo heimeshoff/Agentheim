@@ -26,17 +26,3 @@ export function columnsFromTree(tree) {
   for (const c of COLUMN_ORDER) cols[c] = groupByContext(raw[c]);
   return cols;
 }
-
-/** Flatten one column into display lines: BC headers interleaved with cards. */
-export function columnLines(tickets) {
-  const lines = [];
-  let last = null;
-  tickets.forEach((t, idx) => {
-    if (t.context !== last) {
-      lines.push({ kind: 'bc', bc: t.context || '(none)' });
-      last = t.context;
-    }
-    lines.push({ kind: 'card', idx, ticket: t });
-  });
-  return lines;
-}

@@ -1,7 +1,7 @@
 ---
 id: infrastructure-k7w2r
 title: The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles
-status: doing
+status: done
 type: feature
 context: infrastructure
 created: 2026-11-10
@@ -64,3 +64,22 @@ saw "nothing highlighted". Long task titles are cut off, and cards sit flush aga
 Builder feedback 2026-11-10 after trying the board. Update the infrastructure README's terminal
 board vocabulary (Terminal board, Dependency cues, Board selection bullets) via README_DELTA —
 the "h/j/k/l" key mention and the "right edge" cue placement become stale.
+
+## Verifier note (iteration 1)
+
+**REASONS:**
+- Criterion "a test asserts every key the reducer handles appears in it": `dashboard/test/tui-help-layout.test.mjs` ('every key the board reducer handles is documented in the help box') derives key names from the decoder (CHAR_KEYS/SEQ_KEYS) but only keeps keys that change state or emit an effect in ONE fixture state (todo column, row 0, no selection) and nulls `message` before comparing. That misses `escape`, `up`, `refine`, `promote` — all handled by the reducer (reducer.mjs:158-201). Removing the Esc, r or p line from HELP_ITEMS leaves the test green.
+- Criterion "blockers, dependents and blocked cards carry distinct SGR colours": the test only compares blocker (31) vs dependent (94); nothing asserts the blocked colour (95) or its distinctness. Code is correct; the test is missing.
+- Everything else passes (lib 886/886, dashboard 1177/1177; existing-test adjustments legitimate; wrap / single-stop / gap / scrolling tests sound).
+- Stale README bullet to fix via README_DELTA `replace`: infrastructure README "Dependency cues (terminal board)" (line ~178) still says "a one-character cue at the right edge of every card cell" and "A dim legend line above the footer explains the glyphs".
+
+**SUGGESTED_FIX:** Make the help-coverage test fail closed: every decoder key name must be either in HELP_ITEMS or in an explicit ignored set asserted to be a no-op in every state (or count a key as handled if it changes anything incl. `message`, across several states — with a selection, in backlog, at row > 0). Confirm the test goes red when Esc, r or p is removed from HELP_ITEMS. Add an assertion that a plain blocked card (not highlighted, not related to the highlight) gets an SGR code distinct from both blocker and dependent.
+
+**ITERATION_HINT:** likely-fixable
+
+## Outcome
+Terminal board feedback implemented. `dashboard/tui/layout.mjs` (new) lays each column out at its width: BC headers, word-wrapped multi-line cards (one navigation stop, `cardSpan`), one blank gap line between consecutive cards. The reducer's `ensureVisible` uses it so scrolling keeps the whole highlighted card visible and `bodyHeight` is rows-3 (the legend line is gone). `dashboard/tui/help.mjs` (new) holds `HELP_ITEMS` (with the reducer key names each documents), `MARK_ITEMS`, and the bordered box; `h` sets `state.help`, which swallows every key except Esc/q/h; the shell also lets Ctrl-C exit from help. `h`/`j`/`k`/`l` movement removed from the key decoder (`h` now decodes to `help`; j/k/l decode to nothing). Footer is ` h for help`; `LEGEND` removed from `dependencies.mjs`, which now also exposes `kindOf`. Cards render `>` `*` and the dependency mark at the card start; with colour the whole card is painted blocker=red, dependent=bright blue, blocked=bright magenta (new palette entries), highlight reverse-video wins. The help overlay is spliced over a plain (uncoloured) board.
+
+Tests: new `dashboard/test/tui-help-layout.test.mjs` (9 tests). Iteration 2: the help-coverage test now fails closed (every decoder key name must be in HELP_ITEMS or in an explicit reader-only ignored set asserted a no-op across five states; verified RED when the Esc, r or p line is removed from HELP_ITEMS, then restored), and the colour test asserts a plain blocked card's SGR code differs from both blocker and dependent. Existing tests adjusted only where the layout legitimately changed: tui-board (vim-key decode test, `>  ` prefix, `j` -> down arrow in shell tests), tui-dependency-cues (marks before the title, legend assertion replaced by "legend gone"), tui-reader (`l` -> right arrow), tui-select-launch (`* ` prefix widths). Snapshots regenerated deliberately with UPDATE_SNAPSHOTS=1: board-80x24.txt, board-120x40.txt, dependency-cues-120x24.txt (reader-md-* only had EOL rewrites, no content change). Full suites green: dashboard 1177, lib 886.
+
+Left for the builder: [human-eye] that the help box and the new layout read clearly in a real Herdr pane.

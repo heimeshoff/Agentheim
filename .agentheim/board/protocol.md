@@ -5,6 +5,30 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 15:04 -- Task verified and completed: infrastructure-k7w2r - The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles
+
+**Type:** Work / Task completion
+**Task:** infrastructure-k7w2r - The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles
+**Summary:** terminal board h-for-help box, visible start-of-card dependency cues, card spacing and wrapped titles
+**Duration:** 22m
+**Verification:** PASS (iteration 2)
+**Files changed:** 18
+**Tests added:** 9
+**ADRs written:** none
+
+---
+
+## 2026-11-10 15:01 -- Verification failed: infrastructure-k7w2r - terminal board help box, visible cues, spacing, wrapping
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-k7w2r - terminal board help box, visible cues, spacing, wrapping
+**Iteration:** 1 of 3
+**Reasons:** help-coverage test not fail-closed (misses escape/up/refine/promote); blocked-card colour unasserted
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-11-10 14:55 -- Batch started: [infrastructure-k7w2r]
 
 **Type:** Work / Batch start

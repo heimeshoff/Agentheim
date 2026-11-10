@@ -94,8 +94,9 @@ test('reducer: horizontal navigation clamps and may enter an empty column', () =
   assert.equal(press(z, 'left').col, 1);
 });
 
-test('key decoding: vim keys, arrows, quit', () => {
-  assert.deepEqual(decodeKeys('hjkl'), ['left', 'down', 'up', 'right']);
+test('key decoding: arrows, quit; vim movement keys are gone, h is help', () => {
+  assert.deepEqual(decodeKeys('jkl'), []);
+  assert.deepEqual(decodeKeys('h'), ['help']);
   assert.deepEqual(decodeKeys(ESC + '[A' + ESC + '[B' + ESC + '[C' + ESC + '[D'), ['up', 'down', 'right', 'left']);
   assert.deepEqual(decodeKeys('q\u0003'), ['quit', 'quit']);
 });
@@ -111,7 +112,7 @@ test('a long column scrolls to keep the highlight visible', () => {
   for (let i = 0; i < 30; i++) s = press(s, 'down');
   assert.ok(s.scroll.done > 0);
   const out = render(s, { cols: 80, rows: 12, color: false }).join('\n');
-  assert.ok(out.includes('> ' + selectedTicket(s).title));
+  assert.ok(out.includes('>  ' + selectedTicket(s).title));
   for (let i = 0; i < 60; i++) s = press(s, 'up');
   assert.equal(s.scroll.done, 0);
 });
@@ -149,7 +150,7 @@ test('shell restores the terminal on q', async () => {
   const p = runBoard({ root: '/x', ...t, buildTree: () => fixtureTree(), watch: noWatch, env: {} });
   assert.equal(t.stdin.raw, true);
   assert.ok(t.stdout.buf.includes(ESC + '[?1049h'));
-  t.stdin.emit('data', 'j');
+  t.stdin.emit('data', ESC + '[B');
   t.stdin.emit('data', 'q');
   await p;
   assertRestored(t);
@@ -258,7 +259,7 @@ test('runBoard honours NO_COLOR: no SGR in stdout; without it SGR is emitted', a
   for (const [env, expectSgr] of [[{ NO_COLOR: '1' }, false], [{}, true]]) {
     const t = fakeTty();
     const p = runBoard({ root: '/x', ...t, buildTree: () => fixtureTree(), watch: noWatch, env });
-    t.stdin.emit('data', 'j');
+    t.stdin.emit('data', ESC + '[B');
     t.stdin.emit('data', 'q');
     await p;
     assert.equal(SGR.test(t.stdout.buf), expectSgr);

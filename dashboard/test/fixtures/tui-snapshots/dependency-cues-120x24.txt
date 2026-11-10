@@ -1,9 +1,11 @@
  Demo - board                                                                                                           
  BACKLOG 0                     TODO 3                        DOING 0                       DONE 0                       
                                alpha                                                                                    
-                              > Blocked card               !                                                            
-                                Blocking card              <                                                            
-                                Free card                                                                               
+                              > !Blocked card                                                                           
+                                                                                                                        
+                                <Blocking card                                                                          
+                                                                                                                        
+                                 Free card                                                                              
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -19,6 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
- ! blocked  < held by highlight  ) waits on highlight  +n off-screen                                                    
- move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  c capture  q quit                               
+ h for help                                                                                                             

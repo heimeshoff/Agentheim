@@ -24,13 +24,13 @@ const base = () => tree({
 const lines = (s, color = false) => render(s, { cols: 120, rows: 24, color });
 const find = (ls, t) => ls.find((l) => l.includes(t));
 
-test('snapshot: blocked, blocking and independent cards differ by glyph; legend present', () => {
+test('snapshot: blocked, blocking and independent cards differ by glyph; marks sit at the card start', () => {
   const s = reduce(initialState({ tree: base(), cols: 120, rows: 24 }), key('right')).state; // highlight 'Blocked card'
   const o = lines(s);
-  assert.match(find(o, 'Blocked card'), /Blocked card\s*!/, 'blocked marker');
-  assert.match(find(o, 'Blocking card'), /Blocking card\s*<(\s|$)/, 'blocker marker');
-  assert.doesNotMatch(find(o, 'Free card'), /Free card\s*[!<)]/, 'independent unmarked');
-  assert.ok(o.some((l) => l.includes('! blocked') && l.includes('<') && l.includes(')')), 'legend line');
+  assert.match(find(o, 'Blocked card'), /!\s*Blocked card/, 'blocked marker');
+  assert.match(find(o, 'Blocking card'), /<\s*Blocking card/, 'blocker marker');
+  assert.doesNotMatch(find(o, 'Free card'), /[!<)]\s*Free card/, 'independent unmarked');
+  assert.ok(!o.some((l) => l.includes('held by highlight')), 'the old legend line is gone');
   const file = path.join(here, 'fixtures', 'tui-snapshots', 'dependency-cues-120x24.txt');
   const out = o.join('\n') + '\n';
   if (process.env.UPDATE_SNAPSHOTS || !fs.existsSync(file)) fs.writeFileSync(file, out);
@@ -42,14 +42,14 @@ test('highlighting the blocker marks its dependent', () => {
   s = reduce(s, key('right')).state; // todo column
   s = reduce(s, key('down')).state; // Blocking card
   const o = lines(s);
-  assert.match(find(o, 'Blocked card'), /Blocked card\s*\)/);
+  assert.match(find(o, 'Blocked card'), /\)\s*Blocked card/);
 });
 
 test('colour off: no SGR yet cues stay as glyphs; colour on still carries them', () => {
   let s = initialState({ tree: base(), cols: 120, rows: 24 });
   s = reduce(s, key('right')).state;
   assert.ok(!lines(s, false).join('').includes(ESC));
-  assert.match(find(lines(s, false), 'Blocking card'), /<\s*$|<\s/);
+  assert.match(find(lines(s, false), 'Blocking card'), /<\s*Blocking card/);
 });
 
 test('dangling depends_on shows as blocked; done dependency does not', () => {
@@ -59,8 +59,8 @@ test('dangling depends_on shows as blocked; done dependency does not', () => {
   });
   const s = reduce(initialState({ tree: t, cols: 120, rows: 24 }), key('right')).state;
   const o = lines(s);
-  assert.match(find(o, 'Dangling card'), /Dangling card\s*!/);
-  assert.doesNotMatch(find(o, 'Satisfied card'), /Satisfied card\s*[!<)]/);
+  assert.match(find(o, 'Dangling card'), /!\s*Dangling card/);
+  assert.doesNotMatch(find(o, 'Satisfied card'), /[!<)]\s*Satisfied card/);
 });
 
 test('off-screen related card shows a +n indicator on its column header', () => {

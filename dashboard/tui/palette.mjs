@@ -12,6 +12,9 @@ const CODES = {
   dim: 90,
   title: 1,
   select: 7, // reverse video
+  blocker: 31, // red: holds up the highlighted card
+  dependent: 94, // bright blue: waits on the highlighted card
+  blocked: 95, // bright magenta: blocked by something not done
 };
 
 /** True when colour output is allowed for the given environment. */

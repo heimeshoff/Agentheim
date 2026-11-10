@@ -7,7 +7,6 @@
 import { resolveHoverDependencies } from '../app/board-dependencies.js';
 
 export const CUE = { blocked: '!', blocker: '<', dependent: ')' };
-export const LEGEND = ' ! blocked  < held by highlight  ) waits on highlight  +n off-screen';
 
 /** True when the ticket is not done and some depends_on is not a done ticket (dangling => true). */
 export function isBlocked(ticket, byId) {
@@ -21,7 +20,7 @@ export function isBlocked(ticket, byId) {
 
 /**
  * Compute cues for every ticket id given all tickets and the highlighted one.
- * @returns {{ cueFor(ticket): string, related: Set<string> }}
+ * @returns {{ cueFor(ticket): string, kindOf(ticket): 'blocker'|'dependent'|'blocked'|null, related: Set<string> }}
  */
 export function dependencyCues(allTickets, highlighted) {
   const byId = new Map(allTickets.map((t) => [t.id, t]));
@@ -38,5 +37,6 @@ export function dependencyCues(allTickets, highlighted) {
     if (isBlocked(t, byId)) return CUE.blocked;
     return ' ';
   };
-  return { cueFor, related: new Set([...waitingOn, ...dependents]) };
+  const kindOf = (t) => (waitingOn.has(t.id) ? 'blocker' : dependents.has(t.id) ? 'dependent' : isBlocked(t, byId) ? 'blocked' : null);
+  return { cueFor, kindOf, related: new Set([...waitingOn, ...dependents]) };
 }

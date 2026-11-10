@@ -214,7 +214,7 @@ test('shell: Enter reads the real file, q goes back to the board; an escaping pa
     tty.stdout.buf = '';
     tty.stdin.emit('data', 'q');
     assert.match(tty.stdout.buf, /BACKLOG/, 'back on the board');
-    tty.stdin.emit('data', 'l');
+    tty.stdin.emit('data', '\x1b[C');
     tty.stdout.buf = '';
     tty.stdin.emit('data', '\r');
     assert.match(tty.stdout.buf, /Cannot read: path outside the project root/);

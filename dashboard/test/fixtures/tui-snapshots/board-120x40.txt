@@ -1,10 +1,13 @@
  Demo - board                                                                                                           
  BACKLOG 3                     TODO 1                        DOING 1                       DONE 2                       
  alpha                         alpha                         beta                          alpha                        
-> Alpha backlog two with a v~   Alpha todo                    Beta doing                    Alpha done new              
-  Alpha backlog one                                                                         Alpha done old              
+>  Alpha backlog two with a      Alpha todo                    Beta doing                    Alpha done new             
+   very long title that must                                                                                            
+   be truncated                                                                              Alpha done old             
+                                                                                                                        
+   Alpha backlog one                                                                                                    
  beta                                                                                                                   
-  Beta backlog                                                                                                          
+   Beta backlog                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -34,7 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
- ! blocked  < held by highlight  ) waits on highlight  +n off-screen                                                    
- move  spc sel  a col  esc clr  w work  r refine  p promote  x dismiss  c capture  q quit                               
+ h for help                                                                                                             
