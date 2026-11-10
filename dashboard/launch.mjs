@@ -195,7 +195,11 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve
 if (isMain) {
   const cmd = process.argv[2] || 'launch';
   const root = discoverRoot(process.cwd());
-  if (cmd === 'stop') {
+  if (cmd === 'board' || cmd === 'tui') {
+    // Terminal kanban board (ADR-0086): foreground, in-process read, no HTTP server.
+    const { boardMain } = await import('./tui/index.mjs');
+    await boardMain(root);
+  } else if (cmd === 'stop') {
     const r = await stopDashboard(root);
     if (r.action === 'stopped') console.log(`Dashboard stopped (pid ${r.pid}); runfile removed.`);
     else console.log('No dashboard running (no runfile).');

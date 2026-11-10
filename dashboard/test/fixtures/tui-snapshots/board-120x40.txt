@@ -1,0 +1,40 @@
+ Demo - board                                                                                                           
+ BACKLOG 3                     TODO 1                        DOING 1                       DONE 2                       
+ alpha                         alpha                         beta                          alpha                        
+> Alpha backlog two with a ve~  Alpha todo                    Beta doing                    Alpha done new              
+  Alpha backlog one                                                                         Alpha done old              
+ beta                                                                                                                   
+  Beta backlog                                                                                                          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ arrows/hjkl move   q quit                                                                                              

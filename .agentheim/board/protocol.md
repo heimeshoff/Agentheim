@@ -5,6 +5,30 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:46 -- Task verified and completed: infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal with keyboard navigation and live refresh — the walking skeleton of the terminal board
+
+**Type:** Work / Task completion
+**Task:** infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal with keyboard navigation and live refresh — the walking skeleton of the terminal board
+**Summary:** agentheim-dashboard board — terminal kanban walking skeleton
+**Duration:** 14m
+**Verification:** PASS (iteration 3)
+**Files changed:** 10
+**Tests added:** 18
+**ADRs written:** none
+
+---
+
+## 2026-11-10 13:44 -- Verification failed: infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal (walking skeleton)
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal (walking skeleton)
+**Iteration:** 2 of 3
+**Reasons:** README_DELTA empty although the diff adds the board/tui CLI verb and a transport-free read-only terminal UI surface the infrastructure README does not describe
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-11-10 13:41 -- Batch started: [agentic-workflow-mdzxh, infrastructure-mg284]
 
 **Type:** Work / Batch start
