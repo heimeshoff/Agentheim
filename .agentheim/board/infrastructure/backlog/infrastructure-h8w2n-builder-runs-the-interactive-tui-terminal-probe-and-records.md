@@ -52,7 +52,117 @@ Once the blocks are in, step 2 is mechanical worker work, so promote it then.
 
 If a verdict block is missing a field or a stage was skipped (`osc52_pasted: null`, `mouse_events_total: 0`
 after the builder says they did click), the worker records what is there, flags the gap in the amendment,
-and stops. It does not re-run the probe or guess.
+and stops. (The run-B wheel gap was closed by the builder's own answer, recorded in Findings.) It does not re-run the probe or guess.
 
 ## Findings
-_Pending: the builder pastes run A (Windows Terminal) and run B (Herdr pane) here._
+Recorded 2026-11-10 from the builder's two probe runs (Windows 11). Pasted verbatim, apart from the repairs
+noted under each block.
+
+### Run A: plain Windows Terminal
+
+```json
+{
+  "where": "NOT in a herdr pane",
+  "TERM": "(unset)",
+  "size_start": "162x86",
+  "keys_seen_bytes": [
+    "\"a\"",
+    "\"\\r\"",
+    "\"\\u001b\"",
+    "\"\\t\"",
+    "\"\\u001b[D\"",
+    "\"\\u001b[A\"",
+    "\"\\u001b[C\"",
+    "\"\\u001b[B\""
+  ],
+  "mouse_click_left": true,
+  "mouse_right_click": true,
+  "mouse_wheel": true,
+  "mouse_events_total": 23,
+  "mouse_sample": [
+    "left-press@104,19",
+    "left-release@104,19",
+    "left-press@30,19",
+    "left-release@30,19",
+    "wheel-up@30,19",
+    "wheel-up@30,19",
+    "wheel-up@30,19",
+    "wheel-up@30,19"
+  ],
+  "resize_events": 89,
+  "resize_sizes": [
+    "161x86",
+    "157x86",
+    "151x86",
+    "138x86",
+    "126x86",
+    "117x86",
+    "109x86",
+    "99x86"
+  ],
+  "osc52_pasted": true
+}
+```
+Repair: the closing `}` was cut off in the paste and has been added back. Every field is present.
+
+Derived yes/no (the builder did not fill in the template; these are read from the JSON):
+- raw keys decode correctly: **yes** (`a`, CR Enter, lone ESC, Tab, CSI arrows `\x1b[A/B/C/D`)
+- SGR mouse click reports: **yes** (left and right press/release)
+- SGR wheel reports: **yes**
+- resize reaches the child: **yes** (89 events, columns change)
+- OSC 52 reaches the clipboard: **yes**
+
+### Run B: Herdr pane
+
+```json
+{
+  "where": "herdr pane w1E:pC",
+  "TERM": "xterm-256color",
+  "size_start": "66x40",
+  "keys_seen_bytes": [
+    "\"\\u001b[C\"",
+    "\"\\u001b[A\"",
+    "\"\\u001b[D\"",
+    "\"\\u001b[B\"",
+    "\" \"",
+    "\"b\""
+  ],
+  "mouse_click_left": true,
+  "mouse_right_click": false,
+  "mouse_events_total": 22,
+  "mouse_sample": [
+    "left-press@42,10",
+    "left-release@42,10",
+    "left-press@39,18",
+    "left-release@39,18",
+    "left-press@44,11",
+    "left-release@44,11",
+    "left-press@36,14",
+    "left-release@36,14"
+  ],
+  "resize_events": 68,
+  "resize_sizes": [
+    "67x40",
+    "69x40",
+    "76x40",
+    "77x40",
+    "80x40",
+    "84x40",
+    "87x40",
+    "95x40"
+  ],
+  "osc52_pasted": true
+}
+```
+Repair: a stray `PS C:\src\heimeshoff\agentic\agentheim>` prompt line was mixed into the paste and has been
+removed. **The `mouse_wheel` line is missing** (it was lost where the prompt landed), so the wheel verdict
+for Herdr is not in the JSON.
+
+Derived yes/no:
+- raw keys decode correctly: **yes for arrows, space and letters.** Enter, Esc and Tab were not pressed in
+  this run. infrastructure-mg284 already confirmed injected CR Enter and lone ESC in a Herdr pane.
+- SGR mouse click reports: **left yes, right no.** `mouse_right_click: false`; The builder confirmed
+  that right-click opens Herdr's own context menu, so Herdr keeps it and it never reaches the pane.
+- SGR wheel reports: **yes**, from the builder's answer on 2026-11-10: both wheel-up and wheel-down echoed in stage 2. Only the JSON line was lost in the paste.
+- resize reaches the child: **yes** (68 events)
+- OSC 52 reaches the clipboard: **yes**

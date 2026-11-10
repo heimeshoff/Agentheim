@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 16:06 -- Modeling / Refined: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
+
+**Type:** Modeling / Refine
+**BC:** infrastructure
+**Status after:** todo
+**Summary:** Builder's probe verdicts recorded under ## Findings. Windows Terminal: keys, SGR click/right-click/wheel, resize and OSC 52 all work. Herdr pane: arrows/letters, left click, wheel (builder-confirmed; the JSON line was lost in the paste), resize and OSC 52 work; right-click is taken by Herdr's own context menu. The readiness gate is met, so step 2 (amend ADR-0086, delete the probe) is ready for a worker.
+
+---
+
 ## 2026-11-10 15:45 -- Modeling / Refined: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
 
 **Type:** Modeling / Refine
