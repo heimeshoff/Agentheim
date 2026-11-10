@@ -1,7 +1,7 @@
 ---
 id: infrastructure-k7w2r
 title: The terminal board shows h for help with a line-by-line help box, visible dependency cues, spacing between tasks and wrapped multi-line titles
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10
