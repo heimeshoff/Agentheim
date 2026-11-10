@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 18:25 -- Modeling / Captured: infrastructure-epa4a - The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing
+
+**Type:** Modeling / Capture
+**BC:** infrastructure
+**Filed to:** todo
+**Summary:** The terminal board capture line is one footer row cut at the terminal width, so a long prompt and its caret fall off screen. Captured a ready task: the footer grows and wraps while the input is open, display only.
+
+---
+
 ## 2026-11-10 18:24 -- Modeling / Refined: infrastructure-zrcd1 - Bundle only the flowchart diagram type of mermaid, so a mermaid upgrade commits far less than ~3.3 MB of dist chunks
 
 **Type:** Modeling / Refine
