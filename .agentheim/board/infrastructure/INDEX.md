@@ -11,8 +11,8 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 3
-- **Todo:** 5
-- **Doing:** 1
+- **Todo:** 4
+- **Doing:** 2
 - **Done:** 51
 <!-- task-counts:end -->
 
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 - **infrastructure-m70rr** — A capture prompt line on the terminal board launches a modeling session from typed text (feature) — `todo/infrastructure-m70rr-tui-capture-prompt-line.md`
 - **infrastructure-zxv5y** — The terminal board opens the highlighted task and shows its markdown in the terminal, scrollable (feature) — `todo/infrastructure-zxv5y-tui-read-task-markdown.md`
 - **infrastructure-fq5hh** — Refine, promote and dismiss on the terminal board act on the whole eligible selection in one modeling session (feature) — `todo/infrastructure-fq5hh-tui-multi-id-modeling-actions.md`
-- **infrastructure-c6q8x** — The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command (feature) — `todo/infrastructure-c6q8x-tui-multiselect-and-work-launch.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **infrastructure-c6q8x** — The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command (feature) — `doing/infrastructure-c6q8x-tui-multiselect-and-work-launch.md`
 - **infrastructure-mg284** — Spike the terminal and Herdr facts the terminal board depends on — raw keys, mouse, resize, pane env, split targeting (spike) — `doing/infrastructure-mg284-tui-terminal-herdr-facts.md`
 <!-- doing-list:end -->
 

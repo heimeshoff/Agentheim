@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 13:46 -- Batch started: [infrastructure-c6q8x]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-c6q8x - The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command
+**Parallel:** yes (wave 3, 1 worker — fills the free slot alongside in-flight mdzxh + mg284; infrastructure-zxv5y and infrastructure-a79w7 also newly ready but held to a later wave — all three edit dashboard/tui/ reducer/render, so dispatching them together would only stack merge conflicts; c6q8x first since it unblocks 3 tasks)
+
+---
+
 ## 2026-11-10 13:46 -- Task verified and completed: infrastructure-rch2v - agentheim-dashboard board shows the kanban columns in the terminal with keyboard navigation and live refresh — the walking skeleton of the terminal board
 
 **Type:** Work / Task completion

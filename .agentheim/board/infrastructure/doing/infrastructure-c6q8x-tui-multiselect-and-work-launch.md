@@ -1,7 +1,7 @@
 ---
 id: infrastructure-c6q8x
 title: The terminal board supports multi-select with an eligibility hint, and fires one scoped work session for the eligible cards or copies the command
-status: todo
+status: doing
 type: feature
 context: infrastructure
 created: 2026-11-10
