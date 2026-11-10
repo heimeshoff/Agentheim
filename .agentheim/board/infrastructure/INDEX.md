@@ -10,14 +10,15 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 5
-- **Todo:** 0
+- **Backlog:** 4
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 59
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `todo/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`
 <!-- todo-list:end -->
 
 ### Doing
@@ -59,7 +60,6 @@ research touching this BC, and concept synthesis pages.
 ### Backlog
 <!-- backlog-list:start -->
 - **infrastructure-p4v7k** — TUI launch effect handles agent_not_ready and always passes --cwd; focus read from pane layout (chore) — `backlog/infrastructure-p4v7k-tui-launch-effect-handles-agent-not-ready-and-always-passes.md`
-- **infrastructure-h8w2n** — Builder runs the interactive TUI terminal probe and records verdicts (chore) — `backlog/infrastructure-h8w2n-builder-runs-the-interactive-tui-terminal-probe-and-records.md`
 - **infrastructure-mqbhr** — The terminal board launches sessions into Herdr beside its own pane and never splits the board pane a second time (feature) — `backlog/infrastructure-mqbhr-tui-herdr-beside-board-launch.md`
 - **infrastructure-d060v** — The terminal board accepts mouse click and wheel, and re-lays-out when the terminal is resized (feature) — `backlog/infrastructure-d060v-tui-mouse-and-resize.md`
 - **infrastructure-zrcd1** — Bundle only the flowchart diagram type of mermaid, so a mermaid upgrade commits far less than ~3.3 MB of dist chunks (refactor) — `backlog/infrastructure-zrcd1-mermaid-flowchart-only-bundle.md`

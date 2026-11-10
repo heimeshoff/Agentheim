@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-10 16:06 -- Modeling / Promoted: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
+
+**Type:** Modeling / Promote
+**BC:** infrastructure
+**From → To:** backlog → todo
+
+---
+
 ## 2026-11-10 16:06 -- Modeling / Refined: infrastructure-h8w2n - Builder runs the interactive TUI terminal probe and records verdicts
 
 **Type:** Modeling / Refine
