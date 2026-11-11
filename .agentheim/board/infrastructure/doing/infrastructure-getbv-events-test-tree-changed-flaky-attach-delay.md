@@ -1,7 +1,7 @@
 ---
 id: infrastructure-getbv
 title: The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached
-status: todo
+status: doing
 type: bug
 context: infrastructure
 created: 2026-11-10

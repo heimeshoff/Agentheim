@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-11 01:12 -- Batch started: [infrastructure-getbv]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-getbv - The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached
+**Parallel:** scoped — builder named infrastructure-getbv; 0 other ready tasks not dispatched
+
+---
+
 ## 2026-11-10 22:23 -- Modeling / Captured: infrastructure-getbv - The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached
 
 **Type:** Modeling / Capture

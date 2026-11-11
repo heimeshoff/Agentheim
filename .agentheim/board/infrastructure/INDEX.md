@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 1
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 65
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **infrastructure-getbv** — The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached (bug) — `todo/infrastructure-getbv-events-test-tree-changed-flaky-attach-delay.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **infrastructure-getbv** — The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached (bug) — `doing/infrastructure-getbv-events-test-tree-changed-flaky-attach-delay.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
