@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-11 01:16 -- Task verified and completed: infrastructure-getbv - The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached
+
+**Type:** Work / Task completion
+**Task:** infrastructure-getbv - The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached
+**Summary:** events test retries the tree-changed write until the watcher attaches
+**Duration:** 5m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-11-11 01:12 -- Batch started: [infrastructure-getbv]
 
 **Type:** Work / Batch start

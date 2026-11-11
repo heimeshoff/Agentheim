@@ -1,7 +1,7 @@
 ---
 id: infrastructure-getbv
 title: The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached
-status: doing
+status: done
 type: bug
 context: infrastructure
 created: 2026-11-10
@@ -43,3 +43,8 @@ without changing server behaviour.
 ## Notes
 - The other tests in the file (`headers`, `initial heartbeat`, `reconnecting after an abort`) are not known to be flaky; leave them alone unless they share the same fixed-delay pattern on a watcher.
 - Known unrelated failures on this machine: two `bridge.test.mjs` tests (EADDRINUSE on :31425 while the real bridge runs) and `foreign-launch.test.mjs` (EPERM in teardown). They do not count against the 5-run criterion; name them in OUTCOME if seen.
+
+## Outcome
+Replaced the single write after a fixed 120 ms delay in `dashboard/test/events.test.mjs` (test `a .agentheim/ mutation pushes a tree-changed data frame`) with a 100 ms interval that rewrites the same file with changing content. The interval is cleared right after the event is read and again in `finally`, which also closes the server and removes the temp project. The `readUntil` timeout was raised from 2.5 s to 6 s as headroom for late attach. The test still asserts the `event: tree-changed` frame and its JSON payload (`type`, string `path`). No production file changed.
+
+Verification: events.test.mjs 4/4 passes. The full dashboard suite (`node --test test/*.test.mjs`, explicit glob) ran 5 consecutive times: 1224 pass, 0 fail each time. The known bridge EADDRINUSE and foreign-launch EPERM failures did not appear.

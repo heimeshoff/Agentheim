@@ -82,15 +82,19 @@ test('a .agentheim/ mutation pushes a tree-changed data frame', async () => {
     assetRoot: dist,
     sse: { heartbeatMs: 5000, debounceMs: 40 },
   });
+  let writer;
   try {
     const port = await start(server);
     const ctrl = new AbortController();
     const res = await fetch(`http://127.0.0.1:${port}/api/events`, { signal: ctrl.signal });
-    // let the watcher attach, then mutate
-    setTimeout(() => {
-      writeFileSync(path.join(ah, 'contexts', 'demo', 'backlog', 'demo-001.md'), '# task');
-    }, 120);
-    const buf = await readUntil(res, (b) => b.includes('tree-changed'), 2500);
+    // The watcher attaches at an unknown time, so keep mutating (changing content) until the
+    // event arrives instead of guessing the attach delay with a single write.
+    let n = 0;
+    writer = setInterval(() => {
+      writeFileSync(path.join(ah, 'contexts', 'demo', 'backlog', 'demo-001.md'), `# task ${n++}`);
+    }, 100);
+    const buf = await readUntil(res, (b) => b.includes('tree-changed'), 6000);
+    clearInterval(writer);
     assert.match(buf, /event: tree-changed/);
     const m = buf.match(/event: tree-changed\ndata: (\{.*\})/);
     assert.ok(m, `expected a tree-changed JSON data payload, got: ${JSON.stringify(buf)}`);
@@ -99,6 +103,7 @@ test('a .agentheim/ mutation pushes a tree-changed data frame', async () => {
     assert.equal(typeof payload.path, 'string');
     ctrl.abort();
   } finally {
+    clearInterval(writer);
     server.close();
     rmSync(base, { recursive: true, force: true });
   }
