@@ -5,6 +5,24 @@ Newest entries on top.
 
 ---
 
+## 2026-11-25 07:26 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 7m30s
+**Completed:** 1 (first-try PASS: 0, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 0
+**Lost-result escalations:** 0
+**Dispatches:** infrastructure-b86b4: 2
+**Commits:** 2
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**Carry-over:** none — working tree clean
+
+---
+
 ## 2026-11-25 07:26 -- Task verified and completed: infrastructure-b86b4 - The herdr bridge is never reported live on macOS and Linux because socketPath looks for <home>/.herdr/herdr.sock, while herdr puts its socket under ${XDG_CONFIG_HOME:-<home>/.config}/herdr/; every dashboard launch silently falls back to the clipboard (bug)
 
 **Type:** Work / Task completion
@@ -38,6 +56,14 @@ Newest entries on top.
 ---
 
 ## 2026-11-25 07:16 -- Modeling / Captured: infrastructure-b86b4 - The herdr bridge is never reported live on macOS and Linux because socketPath looks for <home>/.herdr/herdr.sock, while herdr puts its socket under ${XDG_CONFIG_HOME:-<home>/.config}/herdr/; every dashboard launch silently falls back to the clipboard (bug)
+
+**Type:** Modeling / Capture
+**BC:** infrastructure
+**Filed to:** todo
+**Summary:** POSIX herdr socket path fix: resolve ${XDG_CONFIG_HOME||~/.config}/herdr/herdr.sock instead of ~/.herdr/herdr.sock, with env injected hermetically and threaded through /api/bridge and /setup status. Keeps the socket pre-check (alternative of relying on herdr status alone rejected).
+
+---
+
 ## 2026-11-11 01:16 -- Work session ended
 
 **Type:** Work / Session end
@@ -82,7 +108,6 @@ Newest entries on top.
 **Type:** Modeling / Capture
 **BC:** infrastructure
 **Filed to:** todo
-**Summary:** POSIX herdr socket path fix: resolve ${XDG_CONFIG_HOME||~/.config}/herdr/herdr.sock instead of ~/.herdr/herdr.sock, with env injected hermetically and threaded through /api/bridge and /setup status. Keeps the socket pre-check (alternative of relying on herdr status alone rejected).
 **Summary:** The events test for a tree-changed frame waits a fixed 120 ms for the watcher and writes once, so it fails at random in full-suite runs on Windows. Captured a ready, test-only fix: repeat the write until the event arrives.
 
 ---
