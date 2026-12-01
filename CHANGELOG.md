@@ -8,12 +8,21 @@ its **plugin contract** (skills, commands, `.agentheim/` layout) with
 
 ## [Unreleased]
 
-**Context maps get a Mermaid diagram, and the dashboard draws it.** A project's
-`context-map.md` now carries an authored relationship diagram alongside its prose. The
-dashboard renders every ```` ```mermaid ```` fence as a diagram themed from the design tokens, in
-light and dark. GitHub and VS Code render the same fence natively.
+## [0.10.0] - 2026-12-01
+
+**The board in your terminal, and diagrams in your context map.** `agentheim-dashboard board`
+opens the kanban board as a full-screen terminal view: tabs per column, multi-select, dependency
+cues, a markdown reader and a capture line, with launches going into Herdr beside the board or to
+the clipboard. `modeling` now takes several task ids at once for refine, promote and dismiss. A
+project's `context-map.md` carries an authored Mermaid relationship diagram, and the web dashboard
+draws every ```` ```mermaid ```` fence themed from the design tokens, in light and dark. The
+dashboard can also be reached from the host when Claude Code runs inside a container or VM sandbox.
 
 ### Added
+- **Terminal kanban board (`agentheim-dashboard board`, alias `tui`)** — a foreground, read-only board in the terminal that needs no HTTP server: it reads the board in-process and redraws when files change (ADR-0086). Columns are tabs over one full-width list of one-row cards grouped by bounded context, with `b` cycling a BC filter. Space, `a` and Esc select cards (done cards can't be selected), and the action bar shows what each verb would act on. `w` launches one scoped `/agentheim:work` for the eligible selection, and `r` / `p` / `x` refine, promote or dismiss the whole eligible selection in one modeling session. Cards show dependency cues (`!` blocked, `<` / `>` blockers and dependents of the highlighted card, `⛓ N`, and a "needs" line). Enter opens the task's markdown in a scrollable reader, `c` opens a capture line that starts a modeling session from typed text and wraps long prompts, and `h` / `?` shows a help box. Mouse clicks and the wheel work, and the layout follows terminal resizes. Raw ANSI on the Node standard library only, NO_COLOR respected.
+- **Terminal board launches into Herdr beside the board** — with Herdr as the selected bridge, the first launch splits the board's pane to the right and later launches stack under the newest session, so the board pane is never split twice. Without Herdr the command is copied to the clipboard (PowerShell, pbcopy, wl-copy / xclip / xsel, then OSC 52), or printed if nothing else works.
+- **Multi-id `modeling` grammar** — `refine`, `promote` and `dismiss` accept several exact task ids in one invocation (`/agentheim:modeling promote a b c`). Promote and refine allow partial success, and dismiss is all-or-nothing over the combined cascade under one confirmation (ADR-0087).
+- **Opt-in bind host and fixed port for sandboxed runs** — `AGENTHEIM_DASHBOARD_HOST` (for example `0.0.0.0`) and `AGENTHEIM_DASHBOARD_PORT` make the dashboard reachable from the host browser when Claude Code runs in a container or VM sandbox. A fixed port replaces the derived port, the ladder and the last-good marker, and a busy or invalid value is an error, never a silent fallback. Loopback stays the default. The dashboard has no authentication, so bind a non-loopback interface only inside a private network (ADR-0002 addendum). Thanks to @rommsen.
 - **Authored context-map diagram** — `references/context-map-notation.md` defines the notation in one place (ADR-0068): a `## Diagram` section between `## Contexts` and `## Relationships` holding one `flowchart LR` fence, one node per context, theme-neutral classification `classDef`s (stroke only, no colour), and upstream→downstream edges with a fixed label vocabulary. `brainstorm`, the `strategic-modeler` and the `worker` point to it, and only `strategic-modeler`/`brainstorm` edit the diagram. It is authored, not derived; when the diagram and the prose disagree, the prose wins (ADR-0084). Existing maps get a diagram the next time they are touched. A live-tree lint, `lib/context-map-notation-lint.mjs`, guards the notation.
 - **Mermaid fences render in every dashboard doc** — the styleguide `Markdown` primitive turns ```` ```mermaid ```` fences into SVG diagrams. Colours come from the design tokens (theme `base`), diagrams re-render on a light/dark switch, and an invalid fence shows its source with a quiet note instead of breaking the page. Mermaid is pinned exactly (`11.17.2`) and is loaded only when a doc actually contains a diagram.
 - **Open docs reload when their file changes** — the slide-over and the main-pane reader re-fetch their open doc on every structural live-tree update, through a subscription injected from `board.js` (no reader opens its own `EventSource`). Byte-identical text causes no re-render, so diagrams don't flicker. A task open in the slide-over follows itself by id as it moves todo → doing → done. A live reload never shows a loading state, never collapses a widened panel, and keeps the last good content if it fails.
@@ -21,9 +30,13 @@ light and dark. GitHub and VS Code render the same fence natively.
 ### Changed
 - **Dashboard build is code-split** — esbuild now emits `dist/app.js` plus content-hashed lazy chunks under `dist/chunks/`. Mermaid is reached only through a dynamic `import("mermaid")`, so the main bundle grows by about 2.5 KB and the roughly 740 KB diagram engine is fetched on the first diagram only (ADR-0083). `package.json` and `package-lock.json` are now build-stamp inputs.
 - **Styleguide source is exempt from the worker bookkeeping-path guard** — workers may write `.agentheim/knowledge/contexts/design-system/styleguide/`, which is source code, not bookkeeping. The exempt prefix is derived from `styleguideDir()`, and every other `.agentheim/` path is still refused (ADR-0085).
+- **Herdr launch plumbing lives in `lib/herdr-launch.mjs`** — claude argv construction, agent-name derivation, cwd matching and the two-phase pane-open / agent-start launch moved out of the dashboard server so the web dashboard and the terminal board share one implementation. The modeling command builders accept an id array, and selection eligibility per verb is one pure module shared by both boards.
 
 ### Fixed
 - **Checkpoint guard no longer drops worker files on symlinked project paths** — the guard compared paths as plain text, so a worktree reached through a symlink (macOS `/var` → `/private/var`, or a symlinked project folder) had every changed file treated as outside the worktree and silently dropped. It now resolves real paths on both sides, read-only, and still reports paths exactly as the worker listed them. ADR-0057 is amended.
+- **Herdr bridge is reported live on macOS and Linux** — the socket was looked for at `~/.herdr/herdr.sock`, but Herdr keeps it in its config directory, so every launch silently fell back to the clipboard. The path is now `${XDG_CONFIG_HOME:-~/.config}/herdr/herdr.sock`, with `XDG_CONFIG_HOME` read only from an injected environment so tests stay hermetic. Windows is unchanged. Thanks to @rommsen.
+- **Text files that skill scanners can load** — two repo files with stray NUL bytes or Latin-1 characters are now valid UTF-8, so marketplace mirrors that scan the repo no longer fail on them. Thanks to @rommsen.
+- **Flaky dashboard events test** — the tree-changed test retries its write until the file watcher has attached, instead of waiting a fixed 120 ms.
 
 ## [0.9.7] - 2026-11-01
 
@@ -390,7 +403,8 @@ palette and the board grows a docked prompt console you drive from the keyboard.
 ### Added
 - Initial plugin design.
 
-[Unreleased]: https://github.com/heimeshoff/Agentheim/compare/v0.9.7...HEAD
+[Unreleased]: https://github.com/heimeshoff/Agentheim/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/heimeshoff/Agentheim/compare/v0.9.7...v0.10.0
 [0.9.7]: https://github.com/heimeshoff/Agentheim/compare/v0.9.6...v0.9.7
 [0.9.6]: https://github.com/heimeshoff/Agentheim/compare/v0.9.5...v0.9.6
 [0.9.5]: https://github.com/heimeshoff/Agentheim/compare/v0.9.4...v0.9.5
