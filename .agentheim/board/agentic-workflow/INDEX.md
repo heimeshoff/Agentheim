@@ -13,7 +13,7 @@ research touching this BC, and concept synthesis pages.
 - **Backlog:** 0
 - **Todo:** 0
 - **Doing:** 0
-- **Done:** 209
+- **Done:** 213
 <!-- task-counts:end -->
 
 ### Todo
@@ -26,6 +26,10 @@ research touching this BC, and concept synthesis pages.
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **agentic-workflow-es288** — Open doc readers (slide-over + main-pane reader) re-fetch when the tree changes, follow a moved task by id, and never flicker on unchanged text (feature) — `done/agentic-workflow-es288-open-doc-readers-refetch-on-change.md`
+- **agentic-workflow-e3zby** — Checkpoint guard compares real paths on both sides, so symlinked project paths (incl. macOS /var → /private/var) no longer silently refuse worker files; fixes the red "real checkpoint invocation" lib test (bug) — `done/agentic-workflow-e3zby-fix-checkpoint-cli-test-macos-var-realpath.md`
+- **agentic-workflow-gvcy8** — Exempt the design-system styleguide source (.agentheim/knowledge/contexts/design-system/styleguide/) from the worker bookkeeping-path guard — it is source code, not bookkeeping (bug) — `done/agentic-workflow-gvcy8-exempt-styleguide-source-from-bookkeeping-guard.md`
+- **agentic-workflow-dd8yn** — context-map.md carries an authored ```mermaid relationship diagram alongside its prose — brainstorm's template and the strategic-modeler's output emit and maintain it (feature) — `done/agentic-workflow-dd8yn-context-map-mermaid-diagram.md`
 - **agentic-workflow-mdzxh** — The modeling skill accepts several task ids for refine, promote and dismiss, handled together in one session (feature) — `done/agentic-workflow-mdzxh-modeling-multi-id-grammar.md`
 - **agentic-workflow-vfdhc** — Command builders accept an id array, and a pure selection-eligibility module backs hints like promote 3 of 5 (refactor) — `done/agentic-workflow-vfdhc-selection-eligibility-and-id-array-commands.md`
 - **agentic-workflow-nm16k** — parseWorkerResult tolerates the two sidecar shape slips that have cost lost-result re-dispatches — an unclosed last block is implicitly closed at the RESULT_END sentinel with repair provenance, and block names may carry digits; amends ADR-0080 §3 (feature) — `done/agentic-workflow-nm16k-parser-fence-tolerance-implicit-close-and-digit-block-names.md`

@@ -1,5 +1,5 @@
 {
-  "hash": "15400a2e799ce575fd5b8d22f2532a8f6ccfa8fe9b2ad1f0904ed19bd71fd483",
+  "hash": "e2572f70373ca66ca6b5b40b4bfb3b4144db15d18ccce995528741d46556e23f",
   "algorithm": "sha256",
   "rebuildCommand": "cd dashboard && npm run build"
 }
