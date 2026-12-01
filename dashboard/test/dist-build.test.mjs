@@ -70,7 +70,7 @@ function networkViolations(dir) {
   for (const f of allJsFiles(dir)) {
     const js = readFileSync(f, 'utf8');
     for (const forbidden of FORBIDDEN_NETWORK) {
-      if (js.includes(forbidden)) bad.push(`${path.relative(dir, f)}: ${forbidden}`);
+      if (js.includes(forbidden)) bad.push(`${path.relative(dir, f).split(path.sep).join('/')}: ${forbidden}`);
     }
   }
   return bad;
