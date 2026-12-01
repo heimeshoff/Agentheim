@@ -13,7 +13,7 @@ research touching this BC, and concept synthesis pages.
 - **Backlog:** 1
 - **Todo:** 0
 - **Doing:** 0
-- **Done:** 66
+- **Done:** 67
 <!-- task-counts:end -->
 
 ### Todo
@@ -26,6 +26,7 @@ research touching this BC, and concept synthesis pages.
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **infrastructure-b86b4** — The herdr bridge is never reported live on macOS and Linux because socketPath looks for <home>/.herdr/herdr.sock, while herdr puts its socket under ${XDG_CONFIG_HOME:-<home>/.config}/herdr/; every dashboard launch silently falls back to the clipboard (bug) (bug) — `done/infrastructure-b86b4-herdr-socket-path-xdg-config-dir.md`
 - **infrastructure-getbv** — The dashboard events test for a tree-changed frame no longer guesses when the file watcher has attached (bug) — `done/infrastructure-getbv-events-test-tree-changed-flaky-attach-delay.md`
 - **infrastructure-epa4a** — The terminal board's capture line wraps onto further rows so a long prompt stays fully visible while typing (feature) — `done/infrastructure-epa4a-tui-capture-line-wraps.md`
 - **infrastructure-t4v8n** — Terminal board done cards cannot be selected and show no checkbox (feature) — `done/infrastructure-t4v8n-terminal-board-done-cards-are-not-selectable.md`
