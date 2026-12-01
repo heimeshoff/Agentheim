@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 12:07 -- Release shipped: v0.10.0
+
+**Type:** Release
+**Version:** 0.9.7 → 0.10.0 (minor — terminal kanban board, multi-id modeling grammar, authored Mermaid context-map diagrams rendered in the dashboard, opt-in sandbox bind overrides, Herdr socket fix on macOS/Linux)
+**Manifest:** `.claude-plugin/plugin.json` bumped, committed `2d2dd7a`
+**Marketplace ref:** `.claude-plugin/marketplace.json` pinned to `v0.10.0` (same commit)
+**Changelog:** `CHANGELOG.md` `[Unreleased]` → `[0.10.0]` section rolled (same commit)
+**Pushed:** yes — `main` + `v0.10.0` atomically (`275fbbd..2d2dd7a` on `origin/main`)
+**Tag:** `v0.10.0` (annotated) → `2d2dd7a`, pushed to origin
+**GitHub Release:** created via `gh` (from CHANGELOG)
+
+---
+
 ## 2026-11-25 07:26 -- Work session ended
 
 **Type:** Work / Session end
